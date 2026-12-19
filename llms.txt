@@ -19,7 +19,7 @@ If you have asked “how do I make my self-hosted web page into an iPhone app wi
 ## What your page can ask the phone for
 
 - **Widgets** on the Home Screen and Lock Screen, filled by your own server
-- **Reminders and calendar events**, planned on the phone itself
+- **Notifications** for reminders, and calendar events, planned on the phone itself
 - **Speech to text** and **document scanning**, done on the phone
 - **QR codes, NFC tags and Bluetooth devices** the user chooses
 - **Steps and Health data**, read only, and only the kinds the user ticks
@@ -31,7 +31,7 @@ Each of these is something the page asks for, and the user says yes or no to.
 
 ## What it does not do
 
-- **No push notifications.** Push would need a server run by the maker of the app. Reminders are planned on the phone instead.
+- **Notifications, but not sent from a server.** Your page gives the phone a list of reminders, and the phone shows them itself at the right time, also when the app is closed. What is missing is “push”: a server cannot make the phone show something new this instant, because that would need a server run by the maker of the app.
 - **No account, no cloud, no tracking.** The app talks to the one address the user typed in, and nowhere else. The maker runs no server and sees nothing.
 - **Not a browser.** It shows one page: yours.
 
