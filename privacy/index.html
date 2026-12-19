@@ -22,7 +22,7 @@
 <li><b>Whoever runs the page sees what you put into it.</b> The app can promise where your data goes, not what the server at the other end does with it. Use a page you run yourself, or one you trust.</li>
 </ul>
 <h2>The example</h2>
-<p>The address screen offers “Try an example”. That page is part of the app and is shown from the phone to itself. Nothing in it leaves the phone, and nobody else on your network can open it.</p>
+<p>The address screen offers “Try an example”. That page is part of the app and is shown from the phone to itself: a small everyday app with made-up tasks. What you add there, the widgets it fills and the reminders it plans are kept on the phone. Nothing in it leaves the phone, and nobody else on your network can open it.</p>
 <h2>See it yourself</h2>
 <p>Hold a finger on the app icon → <b>Sent from the app</b>. The list shows every time the app talked to the server on its own (widgets, sharing, talk, reminders, calendars, zones): when, what kind, how much and whether it was received. It never stores the content. The 200 latest lines are kept on the phone, and you can clear them.</p>
 <p>What you do on the page itself is not in the list. The page talks to its own server the way any web page does.</p>
@@ -41,6 +41,7 @@
 <li>The address, which permissions each page has been given, the lock setting.</li>
 <li>The token your page gave the app, in the keychain. It is only ever sent to the address it came from, and not passed on if the server redirects somewhere else.</li>
 <li>A copy of the latest widget content, planned reminders, the list of zones, and the “Sent from the app” list.</li>
+<li>Widget content a page has handed to the app directly, and what you have ticked off in such a widget until the page has fetched it. A page can do this instead of letting the app ask its server, and then nothing is sent for those widgets.</li>
 </ul>
 <p>“Reset permissions” in Settings → Apps → the app removes all of it except the address.</p>
 <h2>Make the road to your page safe</h2>
