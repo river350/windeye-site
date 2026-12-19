@@ -22,7 +22,7 @@ If you have asked “how do I make my self-hosted web page into an iPhone app wi
 - **Notifications** for reminders, and calendar events, planned on the phone itself
 - **Speech to text** and **document scanning**, done on the phone
 - **QR codes, NFC tags and Bluetooth devices** the user chooses
-- **Steps and Health data**, read only, and only the kinds the user ticks
+- **Steps and movement** from the phone's own counter, read only
 - **Arriving at and leaving places**, without the phone's position ever being sent
 - **Sharing** from other apps straight to your page
 - A microphone permission that is remembered, so the page does not ask every time
