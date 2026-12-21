@@ -11,25 +11,43 @@
 </head>
 <body>
 <header><a class="merke" href="../"><img src="../icon.svg" alt="" width="28" height="28">Windeye</a>
-<nav><a href="../privacy/">Privacy</a><a href="../support/">Support</a></nav></header>
+<nav><a href="../privacy/">Privacy</a><a href="../support/">Support</a><a href="../contract/">Make a page</a></nav></header>
 <main>
 <h1>Support</h1>
-<p class="ingress">Write to <a href="mailto:windeye@frydstad.com">windeye@frydstad.com</a>. Say what you did, what you expected and what happened. A screenshot helps.</p>
-
-<h2>Testing with TestFlight</h2>
-<p>Take a screenshot in the app and choose “Share Beta Feedback”, or open TestFlight → Windeye → Send Beta Feedback. It reaches us with the app version attached.</p>
+<p class="ingress">Write to <a href="mailto:windeye@frydstad.com">windeye@frydstad.com</a>. Tell us what you did and what happened. A screenshot helps.</p>
+<p>Or in the app: hold a finger on the app icon → Sent from the app → “Send a problem report”. You see everything in it before you send.</p>
 
 <h2>Common questions</h2>
-<h3>The app asks for an address. What do I type?</h3>
-<p>The address of a page you host yourself. If you have none yet, tap “Try an example”: that page is inside the app and sends nothing.</p>
+<h3>What do I type as the address?</h3>
+<p>The address of your page, starting with <code>https://</code>. No page yet? Tap “Try an example”.</p>
+<h3>The page does not open</h3>
+<p>Your iPhone or iPad must be able to reach it: on your home network, or away from home through Tailscale or Cloudflare Tunnel. The app’s error page says what went wrong.</p>
 <h3>How do I change the address?</h3>
-<p>Settings → Apps → Windeye → Address. In the example, tap “Use your own page”.</p>
-<h3>How do I take back a permission?</h3>
-<p>Settings → Apps → Windeye. “Reset permissions” makes every page ask again.</p>
-<h3>What has the app sent?</h3>
-<p>Hold a finger on the app icon → Sent from the app.</p>
+<p>In the example: More → “Use your own page”. Otherwise: Settings → Apps → Windeye → Address. Clear the field, and the app asks again the next time it opens.</p>
+<h3>What does it cost?</h3>
+<p>The example is free. Your own page is free for two weeks, then a monthly subscription with no commitment, or one purchase you keep. The trial never turns into a payment by itself, and each person pays on their own Apple Account.</p>
+<h3>How do I use “Talk”?</h3>
+<p>On iPhone: Settings → Action Button → Controls → Windeye → Talk. Press and hold, speak, and press again when you are done. On iPhone and iPad you can also add it in Control Center, or say “Talk to Windeye” to Siri.</p>
+<h3>Which devices does it work on?</h3>
+<p>iPhone and iPad with iOS or iPadOS 26 or later. NFC tags, steps and the Action button only exist on iPhone.</p>
 <h3>I want to make a page for Windeye</h3>
-<p>Open the example in the app: it shows every call a page can make. The full description for developers comes with the first public version.</p>
+<p>Read <a href="../contract/">how a page talks to Windeye</a>. In the app, “Try an example” → More → “Everything the app can do” lets you try it all.</p>
+
+<details>
+<summary>More questions</summary>
+<h3>I bought it on another iPhone or iPad</h3>
+<p>Hold a finger on the app icon → Purchases → “Restore Purchases”. It works with the same Apple Account.</p>
+<h3>I got a code</h3>
+<p>Hold a finger on the app icon → Purchases → “Redeem Code”, and type it in Apple’s sheet.</p>
+<h3>How do I cancel the subscription?</h3>
+<p>Settings → your name → Subscriptions → Windeye, at least a day before it renews. When it ends, the app stops opening your page until you choose again. Your page itself is not touched.</p>
+<h3>Can I get my money back?</h3>
+<p>Payment goes through Apple, so refunds do too: <a href="https://reportaproblem.apple.com">reportaproblem.apple.com</a>.</p>
+<h3>How do I take back a permission?</h3>
+<p>Settings → Apps → Windeye → “Reset permissions”, then open the app. It asks before it removes anything.</p>
+<h3>How do I delete everything?</h3>
+<p>Delete the app. Two things can stay behind: a calendar the app made in Calendar (turn the setting off first, or delete the calendar there), and a page’s login key in the device’s keychain, which no other app can read. What you put into your page lives on its server; ask whoever runs it.</p>
+</details>
 
 </main>
 <footer>Made by Kristian Frydstad, Norway · <a href="mailto:windeye@frydstad.com">windeye@frydstad.com</a></footer>

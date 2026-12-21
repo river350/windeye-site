@@ -1,0 +1,651 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Windeye: how a page talks to the app</title>
+<meta name="description" content="Everything a web page can ask the Windeye app for, and how.">
+<meta name="color-scheme" content="dark light">
+<link rel="icon" href="../icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../style.css">
+</head>
+<body class="dok">
+<header><a class="merke" href="../"><img src="../icon.svg" alt="" width="28" height="28">Windeye</a>
+<nav><a href="../privacy/">Privacy</a><a href="../support/">Support</a><a href="../contract/">Make a page</a></nav></header>
+<main>
+<p class="rent"><a href="../contract.md">The same as plain text</a>, for an AI that helps you build a page.</p>
+<h1>The Windeye contract</h1>
+<p>Windeye opens a web page you choose, and lets it use the iPhone or iPad, with the user’s permission for each thing. The page owns all content and settings; the app adds what a web page cannot do by itself.</p>
+<p>Making the page with an AI? Give it the address of this text as plain Markdown, <code>https://windeye.frydstad.com/contract.md</code>, and ask it to follow it.</p>
+<p>This document is everything the page and the app need to agree on. <b>Contract version: 1.</b> Requires iOS 26 or iPadOS 26. “The phone” below means the iPhone or iPad the app runs on. An iPad has no Action button, NFC or step counter: <code>features</code> is the same on both, so ask <code>nfc</code> and <code>motion</code> for their <code>status</code>, which answers <code>unavailable</code> there.</p>
+<div class="tabell"><table><thead><tr><th></th><th>What you get</th><th>What your page must do</th></tr></thead><tbody><tr><td><a href="#frame">Frame</a></td><td>Full screen, remembered microphone permission, error page</td><td>Nothing</td></tr><tr><td><a href="#app-what-can-this-app-do"><code>app</code></a></td><td>Ask which features the app has, and what the page may use</td><td>One call each</td></tr><tr><td><a href="#speech-speech-to-text-on-the-phone"><code>speech</code></a></td><td>Speech to text on the phone</td><td>Call it, listen for one event</td></tr><tr><td><a href="#scan-paper-to-picture-and-text"><code>scan</code></a></td><td>Document scanner, with the text read on the phone</td><td>One call</td></tr><tr><td><a href="#talk-the-action-button"><code>talk</code></a></td><td>Speak with the Action button, answer on the Lock Screen</td><td>Answer two addresses on your server</td></tr><tr><td><a href="#location">Location</a></td><td><code>navigator.geolocation</code> works</td><td>Nothing new</td></tr><tr><td><a href="#works-as-on-the-web">Web functions</a></td><td>Files, pictures, downloads, printing, sharing and copying as in Safari</td><td>Nothing new</td></tr><tr><td><a href="#reminders-planned-on-the-phone"><code>reminders</code></a></td><td>Reminders that show up with the app closed, without a push server</td><td>Send the list. Answer one address to keep it fresh</td></tr><tr><td><a href="#calendar-add-an-event"><code>calendar</code></a></td><td>Add an event to the phone's calendar</td><td>One call</td></tr><tr><td><a href="#a-calendar-of-your-own"><code>calendar-own</code></a></td><td>A calendar of your own on the phone, kept the same as your list</td><td>Send the list. Answer one address to keep it fresh</td></tr><tr><td><a href="#calendars-the-user-chooses"><code>calendar-read</code></a></td><td>Read the calendars the user chooses on the phone</td><td>Three calls. Answer one address to keep your copy fresh</td></tr><tr><td><a href="#widgets-filled-by-your-server"><code>widgets</code></a></td><td>Widgets on the Home Screen and the Lock Screen</td><td>Answer two addresses on your server</td></tr><tr><td><a href="#actions-shortcuts-and-siri"><code>actions</code></a></td><td>Your own actions in Shortcuts, Siri and automations</td><td>List them, and answer one address</td></tr><tr><td><a href="#ask-a-question-from-shortcuts"><code>ask</code></a></td><td>“Ask the page” in Shortcuts and Siri</td><td>Nothing new, if you have <code>talk</code></td></tr><tr><td><a href="#codes-qr-and-bar-codes"><code>codes</code></a></td><td>Read a QR or bar code with the camera</td><td>One call</td></tr><tr><td><a href="#contacts-pick-one"><code>contacts</code></a></td><td>The user picks one contact</td><td>One call</td></tr><tr><td><a href="#photos-add-save-a-picture"><code>photos-add</code></a></td><td>Save a picture to Photos</td><td>One call</td></tr><tr><td><a href="#haptics-and-awake"><code>haptics</code></a></td><td>A small tap the user can feel</td><td>One call</td></tr><tr><td><a href="#haptics-and-awake"><code>awake</code></a></td><td>Keep the screen on while a dashboard is shown</td><td>One call</td></tr><tr><td><a href="#lock-face-id"><code>lock</code></a></td><td>Lock the page with Face ID, or ask for proof before something sensitive</td><td>One call</td></tr><tr><td><a href="#zones-arriving-and-leaving"><code>zones</code></a></td><td>Know when the phone arrives at or leaves a place, with the app closed</td><td>One call. Answer one address on your server</td></tr><tr><td><a href="#nfc-read-a-tag"><code>nfc</code></a></td><td>Read an NFC tag, and its serial number</td><td>One call</td></tr><tr><td><a href="#motion-steps-and-what-the-user-is-doing"><code>motion</code></a></td><td>Steps today and whether the user walks, cycles or drives</td><td>One call</td></tr><tr><td><a href="#bluetooth-your-own-devices"><code>bluetooth</code></a></td><td>Read from and write to Bluetooth devices the user picks, or hear what they broadcast</td><td>A few calls, one event</td></tr><tr><td><a href="#share-from-other-apps"><code>share</code></a></td><td>Text, links, pictures and files shared from other apps</td><td>Answer one address on your server, or take them with <a href="#talk-control-center-and-sharing-with-no-server"><code>local</code></a></td></tr><tr><td><a href="#places-the-app-opens">Places</a></td><td>The app opens the right place on your page</td><td>Handle <code>#…</code> in the address</td></tr></tbody></table></div>
+<p>A page that does none of this still works. A page that does all of it still works in an ordinary browser.</p>
+<p>The app has a page for developers built in: tap “Try an example”, then More → “Everything the app can do”. It has a button for most calls, so you can try them on your own phone before you write any code.</p>
+<h2 id="the-promise">The promise</h2>
+<ul>
+<li>Nothing described here changes meaning while <code>contract</code> is 1: a call does the same thing, and an answer keeps its fields. Otherwise the number goes up.
+</li>
+<li>A feature can be left out of a later version, for example if it does not work well enough. It is then missing from <code>features</code>, and its calls answer <code>unknown</code>. A page that checks <code>features</code> keeps working.
+</li>
+<li>New features get a new name in <code>features</code>. New fields may appear in answers at any time, so ignore fields you do not know.
+</li>
+<li>Check <code>features</code>, not the version number, to see whether something is available.
+</li></ul>
+<h2 id="frame">Frame</h2>
+<ul>
+<li><b>Address:</b> set in the phone's Settings → Apps → Windeye, or on first start. Use <code>https</code>. Plain <code>http</code> is allowed for <code>localhost</code> and the local network only.
+</li>
+<li><b>Microphone:</b> <code>getUserMedia({ audio: true })</code> works without the page asking every time. Only the top page at the chosen address gets it; frames and other addresses do not. Live camera (<code>video: true</code>) is refused; use <a href="#scan-paper-to-picture-and-text"><code>scan</code></a> or <code>&lt;input type="file" accept="image/*"&gt;</code>, which also offers the camera.
+</li>
+<li><b>Colour:</b> <code>&lt;meta name="theme-color"&gt;</code> is used around the page and remembered for the next start.
+</li>
+<li><b>Edges:</b> with <code>viewport-fit=cover</code> the page covers the whole screen; use <code>env(safe-area-inset-*)</code>. Without it, the page starts below the clock and the Dynamic Island.
+</li>
+<li><b>Links:</b> your own address opens in the app; other addresses, <code>mailto:</code> and <code>tel:</code> open outside it.
+</li>
+<li><b>Server errors:</b> a 5xx answer for the page itself is replaced by the app's own error page.
+</li>
+<li><b>Not supported:</b> push notifications (including web push) and service workers. Downloads open the share sheet (see <a href="#works-as-on-the-web">Works as on the web</a>). Push would need a server run by the maker of the app; Windeye only ever talks to yours.
+</li></ul>
+<h2 id="permissions">Permissions</h2>
+<p>There are two layers. <b>iOS</b> asks once for the whole app and remembers the answer. <b>The app</b> remembers a yes for each page, so a new page does not inherit what the last one was given.</p>
+<p>The first time, the iOS question is enough. If the user later changes to another page, the app asks on behalf of that page: “example.com wants to use the microphone.”</p>
+<div class="tabell"><table><thead><tr><th>Permission</th><th>Asked when your page</th><th>What it is for</th><th>See the state with</th></tr></thead><tbody><tr><td><code>microphone</code></td><td>calls <code>getUserMedia({ audio: true })</code> or <code>speech</code> <code>start</code></td><td>Recording on the page, speech to text</td><td><code>app</code> <code>permissions</code></td></tr><tr><td><code>camera</code></td><td>calls <code>scan</code> <code>start</code></td><td>The document scanner only. Never live video</td><td><code>scan</code> <code>status</code>, <code>app</code> <code>permissions</code></td></tr><tr><td><code>location</code></td><td>calls <code>navigator.geolocation</code></td><td>Position while the page is in front</td><td><code>app</code> <code>permissions</code></td></tr><tr><td><code>notifications</code></td><td>calls <code>reminders</code> <code>allow</code></td><td>Reminders planned on the phone</td><td><code>reminders</code> <code>status</code>, <code>app</code> <code>permissions</code></td></tr><tr><td><code>calendar</code></td><td>calls <code>calendar</code> <code>allow</code></td><td>A calendar of your own. iOS only offers full access to the calendar</td><td><code>calendar</code> <code>status</code>, <code>app</code> <code>permissions</code></td></tr><tr><td><code>photos-add</code></td><td>calls <code>photos</code> <code>save</code></td><td>Adding pictures to Photos. The app can never see the user's photos</td><td><code>app</code> <code>permissions</code></td></tr><tr><td><code>zones</code></td><td>calls <code>zones</code> <code>set</code></td><td>Being told when the phone crosses the edge of a zone. iOS calls it location “Always”; the position itself is never sent</td><td><code>zones</code> <code>status</code>, <code>app</code> <code>permissions</code></td></tr><tr><td><code>motion</code></td><td>calls <code>motion</code> <code>steps</code> or <code>now</code></td><td>Steps and activity the phone has counted</td><td><code>motion</code> <code>status</code>, <code>app</code> <code>permissions</code></td></tr><tr><td><code>bluetooth</code></td><td>calls <code>bluetooth</code> <code>pick</code>, <code>connect</code>, <code>read</code>, <code>write</code>, <code>notify</code> or <code>watch</code></td><td>Connecting to the devices the user picks in the app's own list</td><td><code>bluetooth</code> <code>status</code>, <code>app</code> <code>permissions</code></td></tr><tr><td><code>calendar-read</code></td><td>calls <code>calendar</code> <code>choose</code></td><td>Reading the calendars the user ticks. Same iOS question as above; the ticks are the yes for your page</td><td><code>app</code> <code>permissions</code></td></tr></tbody></table></div>
+<ul>
+<li><b>Ask when the user taps something that needs it, not when the page loads.</b> Say on the page why you need it first; the text in the iOS question is the app's and is the same for every page.
+</li>
+<li>A no to the app's own question lasts until the app is restarted. A no to iOS lasts until the user changes it in Settings.
+</li>
+<li>Three things need no permission, because Apple's own sheet does the work and the page sees only the result: <code>calendar</code> <code>add</code>, <code>contacts</code> <code>pick</code> and choosing a photo with <code>&lt;input type="file"&gt;</code>. (<code>calendar</code> <code>choose</code> does ask: see <a href="#calendars-the-user-chooses">Calendars the user chooses</a>.)
+</li>
+<li><code>codes</code> uses the <code>camera</code> permission. <code>haptics</code>, <code>awake</code> and <code>lock</code> need none.
+</li>
+<li>iOS may also ask about the <b>local network</b>, the first time the address is on it. That is about reaching the page, not something the page can ask for.
+</li>
+<li><code>talk</code> records from the Action button. It uses the microphone permission the app already has, and works only for the page that is chosen.
+</li></ul>
+<h3 id="all-of-them-in-one-call">All of them in one call</h3>
+<p>Feature <code>permissions</code>. <code>{ part: "app", do: "permissions" }</code> → <code>{ microphone: "ready", camera: "ask", location: "ask", notifications: "denied", calendar: "ask", "calendar-read": "ready" }</code></p>
+<div class="tabell"><table><thead><tr><th></th><th>Means</th></tr></thead><tbody><tr><td><code>ready</code></td><td>Your page may use it now</td></tr><tr><td><code>ask</code></td><td>The user will get a question when you use it</td></tr><tr><td><code>denied</code></td><td>Turned off in Settings, or the user said no since the app started</td></tr></tbody></table></div>
+<ul>
+<li><b>This call never shows a question.</b> Use it to explain what is on and to point the user to Settings; use the calls in the table above to ask.
+</li>
+<li>Check again when the page comes back to the front (<code>visibilitychange</code>); the user may have been in Settings.
+</li>
+<li><code>calendar-read</code> is <code>ready</code> when the user has ticked at least one calendar for your page.
+</li>
+<li>New names may be added. Ignore names you do not know.
+</li></ul>
+<h3 id="what-the-user-sees-in-settings">What the user sees in Settings</h3>
+<p>Under Settings → Apps → Windeye, there are two kinds of rows. Your page cannot change any of them, and you do not need to build anything for them. Describe them to your users in your own help text.</p>
+<p><b>Rows iOS adds by itself</b>, each one only after the app has asked for it. They apply to the whole app, whichever page is chosen:</p>
+<p>Microphone, Camera, Location, Calendars, Photos, Bluetooth, Motion &amp; Fitness, Face ID, Local Network, Notifications, Live Activities, Background App Refresh, Mobile Data, Siri, Search and Language.</p>
+<ul>
+<li>Turning off <b>Background App Refresh</b> stops <a href="#keeping-the-list-fresh">fetching</a>; <code>status</code> then says <code>background: false</code>.
+</li>
+<li>Turning off <b>Live Activities</b> means <a href="#talk-the-action-button"><code>talk</code></a> cannot record with the app closed: the Action button opens the app at <code>/#talk</code> instead.
+</li>
+<li><b>Language</b> changes the app's own texts (English and Norwegian). It does not change your page or the language for <code>speech</code>.
+</li></ul>
+<p><b>Rows the app adds:</b></p>
+<div class="tabell"><table><thead><tr><th>Row</th><th>What it does</th></tr></thead><tbody><tr><td>Address</td><td>The page the app shows. This is the app's only setting</td></tr><tr><td>Showing</td><td>The host of the page that is chosen now, or “The example”. Read only</td></tr><tr><td>Allowed</td><td>Which permissions this page has a yes for. Read only</td></tr><tr><td>Reads calendars</td><td>How many calendars the user has ticked for this page, and that they are only read. Read only</td></tr><tr><td>Version</td><td>The version of the app, as in <code>app</code> <code>info</code>. Read only</td></tr><tr><td>Reset permissions</td><td>A switch. When the user turns it on and opens the app, the app asks first, and only then forgets every yes, the <a href="#who-is-speaking">token</a>, reminders, your calendar, the choice of calendars to read, zones, Bluetooth devices and what pages gave the widgets. Every page must ask again</td></tr></tbody></table></div>
+<p>Everything else belongs on your page: language, sign-in, what is shown, which reminders are on. If you need a setting, build it there.</p>
+<h2 id="calling-the-app">Calling the app</h2>
+<pre><code>const bridge = window.webkit?.messageHandlers?.myframe;     // undefined in an ordinary browser
+const answer = await bridge.postMessage({ part: "app", do: "info" });</code></pre>
+<p>Every call is <code>{ part, do, … }</code> and returns a promise. Only the top page at the chosen address may call.</p>
+<p>The promise is <b>rejected</b> with <code>unknown</code> (no such call), <code>not allowed</code>, or <code>invalid</code> (from <code>widgets</code> <code>put</code> and <code>local</code> <code>put</code>). Expected problems, such as no microphone permission, are ordinary answers with <code>error</code>.</p>
+<h2 id="app-what-can-this-app-do"><code>app</code>: what can this app do?</h2>
+<p><code>{ part: "app", do: "info" }</code> → <code>{ contract: 1, version: "1.0", features: ["speech", "talk", "talk-token", "scan", "location", "reminders", "reminders-fetch", "calendar", "calendar-own", "calendar-read", "permissions", "widgets", "actions", "ask", "codes", "awake", "haptics", "contacts", "photos-add", "lock", "share", "widgets-items", "widgets-chart", "widgets-action", "controls", "zones", "nfc", "motion", "corner", "sent", "bluetooth", "zones-notify", "address", "widgets-local", "web-download", "web-print", "bluetooth-watch", "bluetooth-all", "share-files", "widget-large", "reminders-buttons", "reminders-badge", "calendar-repeat", "controls-toggle", "scan-pdf", "scan-text", "codes-multiple", "codes-image", "speech-pause", "contacts-more", "photos-video", "local"], corner: 62 }</code></p>
+<p>Older versions of the app have a shorter list. That is why you check <code>features</code> before using something.</p>
+<p>With <code>corner</code> in the list, the answer also has <code>corner</code>: how round the corners of the screen are, in CSS pixels (for example <code>62</code>, or <code>0</code> on a screen with square corners). Something that sits <code>d</code> pixels in from two edges looks right with <code>border-radius: calc(corner - d)</code>; never go below your ordinary radius. A browser cannot tell you this.</p>
+<p><code>{ part: "app", do: "sent" }</code> → <code>{ ok: true }</code> (feature <code>sent</code>). Opens the app's own list of what it has sent and fetched on its own, and where. It also lists what your page got from the phone while open (what kind and how many, never the content) and when the app opened something outside itself, such as a link in Safari (only the site's name). The user also finds it by holding a finger on the app icon. Your page cannot read or change the list. Link to it from your settings; it is how the user checks that everything goes to your server and nowhere else. <a href="https://windeye.frydstad.com/privacy/">The privacy page</a> says the same in the user's words.</p>
+<p><code>{ part: "app", do: "address" }</code> → <code>{ ok: true }</code> (feature <code>address</code>). Shows the app's screen for choosing which page to show, where the user can type another address or cancel. The page is not told what the user chose; if they change it, the page is simply replaced.</p>
+<p><b>The example inside the app.</b> The address screen has “Try an example”: a page the app serves to itself at <code>http://localhost:47113</code>, with no server behind it. <code>/</code> is a small everyday app that keeps everything on the phone and fills its widgets with <code>widgets</code> <code>put</code> (see “Widgets from the page”); <code>/tools</code> has a card for each part, with a button for most calls. Paths a server would answer give 404 there. That is how a page finds out what needs a server: ask for <code>/myframe.json</code>, and hide what cannot work.</p>
+<p><code>features</code> says what the app knows about, not whether it is ready on this phone. Use <code>status</code> in <code>speech</code>, <code>scan</code>, <code>codes</code> and <code>lock</code> for that.</p>
+<h2 id="speech-speech-to-text-on-the-phone"><code>speech</code>: speech to text on the phone</h2>
+<p>Apple's dictation runs on the phone. The sound is not sent anywhere. iOS asks for the microphone the first time.</p>
+<p>Every call takes <code>lang</code>, for example <code>"en-US"</code> or <code>"nb-NO"</code>. The app remembers the last one and uses it for <a href="#talk-the-action-button"><code>talk</code></a> as well. Without it, the last one is used, or the phone's language.</p>
+<div class="tabell"><table><thead><tr><th><code>do</code></th><th>Answer</th></tr></thead><tbody><tr><td><code>status</code></td><td><code>{ status }</code>: <code>ready</code>, <code>missing</code> (can be downloaded), <code>downloading</code> or <code>unavailable</code></td></tr><tr><td><code>download</code></td><td><code>{ status }</code> when finished. Ask the user first; it can take a while</td></tr><tr><td><code>start</code></td><td><code>{ ok: true }</code> or <code>{ error }</code>: <code>denied</code>, <code>missing</code>, <code>downloading</code>, <code>unavailable</code>, <code>cancelled</code>, <code>invalid</code> or <code>failed</code></td></tr><tr><td><code>stop</code></td><td>One of <code>{ text }</code>, <code>{ silent: true }</code> (nothing was said) or <code>{ wav }</code> (see below)</td></tr><tr><td><code>cancel</code></td><td><code>{ ok: true }</code>. Throws the recording away</td></tr></tbody></table></div>
+<p>While recording, the whole text so far arrives each time it changes. Earlier words may change too, so replace the text instead of adding to it:</p>
+<pre><code>window.addEventListener("myframe-speech", e =&gt; show(e.detail.text));
+await bridge.postMessage({ part: "speech", do: "start", lang: "en-US" });
+// later
+const { text, silent, wav } = await bridge.postMessage({ part: "speech", do: "stop", lang: "en-US" });</code></pre>
+<ul>
+<li><code>wav</code> is the recording (base64, 16-bit mono WAV). You get it when the phone could not write it down, so that nothing said is lost.
+</li>
+<li><b>Show that the microphone is on, and always offer a way to cancel.</b> Stop after at most 120 seconds; sound after 130 is not kept in <code>wav</code>.
+</li>
+<li><code>start</code> cancels a recording that is already running. Loading a new page cancels too.
+</li>
+<li>With feature <code>speech-pause</code>: <code>start</code> with <code>pause: 2.5</code> (seconds, 1 to 10) stops by itself when nothing new has been said for that long, after the first words. The result then comes as the event <code>myframe-speech</code> with <code>done: true</code> and <code>text</code>, <code>silent</code> or <code>wav</code>, as from <code>stop</code>. Until something is said it waits, so keep a way to stop or cancel.
+</li>
+<li>The app stops the recording by itself when the user leaves the app, presses <a href="#talk-the-action-button">Talk</a> again, and after 130 seconds. The result then comes as the event <code>myframe-speech</code> with <code>done: true</code>, as above, also when you did not use <code>pause</code>. A <code>stop</code> after that gives the same result, so a page that does not listen for <code>done</code> loses nothing.
+</li></ul>
+<h2 id="scan-paper-to-picture-and-text"><code>scan</code>: paper to picture and text</h2>
+<p>Apple's document scanner finds the edges, straightens the sheet and takes several pages. The text is read on the phone. The app stores and sends nothing; your page gets the result.</p>
+<div class="tabell"><table><thead><tr><th><code>do</code></th><th>Answer</th></tr></thead><tbody><tr><td><code>status</code></td><td><code>{ status }</code>: <code>ready</code>, <code>denied</code> (turned off in Settings) or <code>unavailable</code> (no camera, such as the simulator)</td></tr><tr><td><code>start</code></td><td><code>{ pages, dropped }</code> when the user is finished, or <code>{ error }</code>: <code>cancelled</code>, <code>denied</code>, <code>unavailable</code> or <code>failed</code></td></tr><tr><td><code>text</code></td><td>Feature <code>scan-text</code>: the text in a picture or PDF your page already has. See below</td></tr></tbody></table></div>
+<pre><code>const { pages, error } = await bridge.postMessage({ part: "scan", do: "start", lang: "en-US" });
+if (pages) photo.src = "data:image/jpeg;base64," + pages[0].image;</code></pre>
+<ul>
+<li>Each page is <code>{ image, width, height, text }</code>. <code>image</code> is a JPEG (base64), at most 6 megapixels, without location or camera details.
+</li>
+<li><code>text</code> has one line per line on the paper, with things at the same height joined by a space. It is empty when nothing could be read. Expect mistakes, and let the user check anything important.
+</li>
+<li><code>lang</code> works as in <code>speech</code>. At most 20 pages are returned; <code>dropped</code> is how many were left out.
+</li>
+<li>With feature <code>scan-pdf</code>: with <code>pdf: true</code> the answer also has <code>pdf</code>, all the pages as one PDF (base64), A4 wide. Good for archiving; the text is still in <code>pages</code>.
+</li>
+<li>Call <code>start</code> when the user taps something. It cancels a recording that is running. <b>Show the result before you send it anywhere.</b>
+</li></ul>
+<p><b>Reading a picture or PDF you already have</b> (feature <code>scan-text</code>). No camera and no permission; the phone reads it and keeps nothing.</p>
+<pre><code>const { text } = await bridge.postMessage({ part: "scan", do: "text", image: jpegBase64, lang: "en-US" });
+const { pages, dropped } = await bridge.postMessage({ part: "scan", do: "text", pdf: pdfBase64 });</code></pre>
+<ul>
+<li>Send either <code>image</code> (JPEG, PNG or HEIC, base64) or <code>pdf</code> (base64), under 22 MB. A picture gives <code>{ text }</code>; a PDF gives <code>{ pages: [{ text }], dropped }</code>, at most 20 pages.
+</li>
+<li>A PDF made on a computer has its text in the file, and you get that. A scanned page is read like a picture.
+</li>
+<li><code>text</code> is laid out as with <code>start</code>. Errors: <code>invalid</code> (not a picture or PDF the phone can open) and <code>locked</code> (a PDF with a password).
+</li></ul>
+<h2 id="talk-the-action-button"><code>talk</code>: the Action button</h2>
+<p>The user chooses “Talk” (“Snakk” on a Norwegian phone) under Settings → Action Button → Controls, or adds it to Control Center. They can then speak without opening the app.</p>
+<p>The app writes down the words until the user presses again or taps Done (pauses do not stop it, so they can think while they talk; it stops by itself after about two minutes), sends the text to your server and shows the answer in the Dynamic Island and on the Lock Screen.</p>
+<p>Your server answers two addresses, at the root of the chosen address:</p>
+<p><b><code>POST /myframe/talk</code></b> with <code>{ "text": "…", "key": "…" }</code> → <code>{ "id": "…", "path": "/#message-12" }</code></p>
+<ul>
+<li><code>key</code> is unique for each message. <b>If the same key arrives again, store nothing and give the same answer.</b> The app resends when it did not hear back.
+</li>
+<li><code>id</code> may use letters, digits, <code>-</code> and <code>_</code>, or be a whole number. <code>path</code> is the place on your page that opens when the user taps the answer. It must start with <code>/</code>.
+</li>
+<li>Answer within 12 seconds. Do the slow work afterwards.
+</li></ul>
+<p><b><code>GET /myframe/talk/&lt;id&gt;</code></b> → <code>{ "done": true, "error": false, "answer": "…", "proposals": ["New: milk"] }</code></p>
+<ul>
+<li>Only <code>done</code> is required. Until it is true, the app asks again. Wait up to 20 seconds before answering <code>done: false</code>; otherwise the app asks again immediately.
+</li>
+<li><code>answer</code> is plain text, at most 600 characters shown. <code>proposals</code> are short lines, at most 8, each cut at 120 characters. With proposals, the Lock Screen shows those instead of the answer, and a button that opens <code>path</code>.
+</li>
+<li><b>The app never approves or changes anything.</b> The user approves on your page.
+</li></ul>
+<div class="tabell"><table><thead><tr><th>Your server answers the <code>POST</code> with</th><th>The app</th></tr></thead><tbody><tr><td>200</td><td>Waits for the answer</td></tr><tr><td>404, 405, 501</td><td>Says the page does not support this. The text is not kept</td></tr><tr><td>401</td><td>Asks the user to open the app and sign in. Keeps the text</td></tr><tr><td>Other 4xx</td><td>Says the message was refused. The text is not kept</td></tr><tr><td>5xx, or no contact</td><td>Keeps the text on the phone and sends it the next time the app opens</td></tr></tbody></table></div>
+<ul>
+<li>iOS gives the app about 25 seconds after the microphone is off. A later answer is not shown, only a note that it is in the app. Make sure <code>path</code> shows it.
+</li>
+<li>On a locked phone the user must unlock to see the answer.
+</li>
+<li>If the app is already in front, Live Activities are turned off, or iOS refuses to record in the background, the app opens <b><code>/#talk</code></b>. Start a recording on the page there, visibly. When the user presses Talk again, the same button should stop it. If you record with <a href="#speech-speech-to-text-on-the-phone"><code>speech</code></a>, the app stops that recording and gives you the result as the <code>myframe-speech</code> event with <code>done: true</code>. If you record yourself (<code>getUserMedia</code>), the app opens <code>/#talk</code> again: treat that as Done.
+</li>
+<li><b>Signing in:</b> these two requests carry no cookies. Use a <a href="#who-is-speaking">token</a>, or keep the server on a private network such as Tailscale. Without either, anyone who can reach the addresses can use them. Use ids that cannot be guessed.
+</li></ul>
+<h3 id="who-is-speaking">Who is speaking?</h3>
+<p>The sign-in on your page does not follow <code>talk</code>, because the page is not open. Instead, give the app a token while the user is signed in (feature <code>talk-token</code>):</p>
+<div class="tabell"><table><thead><tr><th><code>do</code></th><th>Answer</th></tr></thead><tbody><tr><td><code>connect</code> with <code>token</code></td><td><code>{ ok: true }</code>, or <code>{ error: "invalid" }</code>: use 8 to 4096 visible ASCII characters, no spaces</td></tr><tr><td><code>status</code></td><td><code>{ connected: true }</code> or <code>{ connected: false }</code></td></tr><tr><td><code>disconnect</code></td><td><code>{ ok: true }</code>. Also deletes messages that were not sent yet</td></tr></tbody></table></div>
+<pre><code>await bridge.postMessage({ part: "talk", do: "connect", token });      // after signing in
+await bridge.postMessage({ part: "talk", do: "disconnect" });          // when signing out</code></pre>
+<ul>
+<li><b>Where the token goes.</b> The app sends <code>Authorization: Bearer &lt;token&gt;</code> with every request it makes on its own to your page's address: <code>/myframe.json</code> and everything under <code>/myframe/</code> (talk, reminders, calendars, widgets, actions, switches, sharing, zones). Never with anything else, and never along with a redirect to another address. The token is kept in the phone's keychain.
+</li>
+<li><b>Make a separate token for this</b>, long and random, that your server accepts only for <code>/myframe.json</code> and <code>/myframe/…</code>, and nothing else. Store it hashed, and delete it on the server when the user signs out.
+</li>
+<li>Answer <b>401</b> when the token is missing or no longer valid. The app keeps the text, tells the user to sign in, and sends it after the next <code>connect</code> or the next time it opens. When a session has run out, show your sign-in and call <code>connect</code> again; do not call <code>disconnect</code>, which deletes the waiting text.
+</li>
+<li>Check on the <code>GET</code> too that the message belongs to the one asking.
+</li></ul>
+<h2 id="location">Location</h2>
+<p>Use the ordinary web functions, <code>navigator.geolocation.getCurrentPosition</code> and <code>watchPosition</code>. The same code works in a browser.</p>
+<ul>
+<li>The user chooses once, while using the app, or never, and whether the position is exact. Always have a way to go on without it, such as choosing a city.
+</li>
+<li>It works only while the page is in front. The app does not follow anyone in the background. For a map of friends, store the last known position and show how old it is.
+</li>
+<li>On iOS 26, iOS asks a second time for the page itself, and may ask again later. From iOS 27 there is one question.
+</li>
+<li>On iOS 26 the app cannot see the second answer, so <code>app</code> <code>permissions</code> may say <code>location: "ask"</code> after the user said yes. Trust what <code>getCurrentPosition</code> answers.
+</li></ul>
+<h2 id="works-as-on-the-web">Works as on the web</h2>
+<p>Ordinary web functions that work in the app with no call to it. Use them; the same code works in Safari. “Everything the app can do” in the app's example has a button for each.</p>
+<div class="tabell"><table><thead><tr><th>You write</th><th>In the app</th></tr></thead><tbody><tr><td><code>&lt;input type="file" accept="image/*"&gt;</code></td><td>Apple's menu: photo library, take a photo, or a file. Add <code>capture</code> to go straight to the camera. No permission question for the library</td></tr><tr><td><code>&lt;input type="file"&gt;</code></td><td>The same menu, with files from the Files app and iCloud Drive</td></tr><tr><td><code>&lt;a href download&gt;</code>, a <code>blob:</code> link, or <code>Content-Disposition: attachment</code></td><td>The share sheet, where the user can save the file in Files or send it on (feature <code>web-download</code>)</td></tr><tr><td><code>window.print()</code></td><td>With feature <code>web-print</code>: Apple's print sheet with the page as it is shown. Use print CSS as in a browser</td></tr><tr><td><code>navigator.share({ title, text, url, files })</code></td><td>Apple's share sheet</td></tr><tr><td><code>navigator.clipboard.writeText()</code></td><td>Copies. Reading the clipboard asks the user, as in Safari</td></tr><tr><td><code>speechSynthesis.speak()</code></td><td>Reads text aloud with the phone's voices</td></tr><tr><td>A link to another site</td><td>Opens in the browser (usually Safari). <code>mailto:</code>, <code>tel:</code>, <code>sms:</code>, <code>facetime:</code> and <code>maps:</code> open their apps</td></tr><tr><td><code>localStorage</code>, <code>IndexedDB</code>, cookies</td><td>Kept by the app, per page, as in a browser</td></tr><tr><td><code>navigator.wakeLock</code></td><td>Works while the app is in front. <a href="#haptics-and-awake"><code>awake</code></a> does the same</td></tr><tr><td><code>getUserMedia({ audio: true })</code></td><td>The microphone, with the app's own question as for <a href="#speech-speech-to-text-on-the-phone"><code>speech</code></a></td></tr></tbody></table></div>
+<p><b>Not in the app,</b> because WebKit does not give it to an app's web view, or because it would need a server run by the maker of the app. Use the call to the right instead:</p>
+<div class="tabell"><table><thead><tr><th>On the web</th><th>Here</th></tr></thead><tbody><tr><td>Service workers, and the page working with no network</td><td>Not available. The page must be reachable to open; widgets and reminders work without it</td></tr><tr><td>Web notifications and push</td><td><a href="#reminders-planned-on-the-phone"><code>reminders</code></a>, and <code>notify</code> in <a href="#zones-arriving-and-leaving"><code>zones</code></a></td></tr><tr><td><code>navigator.setAppBadge()</code></td><td>Not available</td></tr><tr><td><code>navigator.vibrate()</code></td><td><a href="#haptics-and-awake"><code>haptics</code></a></td></tr><tr><td><code>getUserMedia({ video: true })</code></td><td>Refused. Use <code>&lt;input type="file" capture&gt;</code>, <a href="#codes-qr-and-bar-codes"><code>codes</code></a> or <a href="#scan-paper-to-picture-and-text"><code>scan</code></a></td></tr><tr><td>Web speech recognition</td><td>Use <a href="#speech-speech-to-text-on-the-phone"><code>speech</code></a>, which runs on the phone and keeps the recording if the text fails</td></tr><tr><td>Web Bluetooth, Web NFC</td><td><a href="#bluetooth-your-own-devices"><code>bluetooth</code></a>, <a href="#nfc-read-a-tag"><code>nfc</code></a></td></tr><tr><td>Installing the page as a web app</td><td>Not needed: the app is the installed page</td></tr></tbody></table></div>
+<h2 id="reminders-planned-on-the-phone"><code>reminders</code>: planned on the phone</h2>
+<p>The phone shows them at the right time, also when the app is closed and without a network. For things nobody knows in advance, see <a href="#keeping-the-list-fresh">fetching</a> below. It is not instant, so it does not suit chat.</p>
+<div class="tabell"><table><thead><tr><th><code>do</code></th><th>Answer</th></tr></thead><tbody><tr><td><code>status</code></td><td><code>{ status, background }</code>: <code>ready</code>, <code>ask</code> (not asked yet) or <code>denied</code>. With fetching also <code>fetched</code>, see below</td></tr><tr><td><code>allow</code></td><td><code>{ status }</code> after asking the user. Call it when the user turns reminders on</td></tr><tr><td><code>set</code> with <code>items</code>, and <code>fetch</code> if you want</td><td><code>{ scheduled, dropped }</code>, or <code>{ error }</code>: <code>ask</code>, <code>denied</code> or <code>invalid</code></td></tr><tr><td><code>badge</code> with <code>count</code> (feature <code>reminders-badge</code>)</td><td><code>{ ok: true, shown }</code>, or <code>{ error }</code>: <code>ask</code>, <code>denied</code> or <code>invalid</code>. <code>count</code> 0 removes the number on the app icon</td></tr></tbody></table></div>
+<pre><code>await bridge.postMessage({ part: "reminders", do: "set", items: [
+  { id: "meetup-12", title: "Dinner in one hour", body: "Casa Lola, 19:00", at: new Date(2026, 11, 20, 18).getTime(), path: "/meetups/12" }
+] });</code></pre>
+<ul>
+<li><b><code>set</code> replaces the whole list.</b> Send everything that is coming each time the page opens or something changes; send <code>[]</code> to remove all, for example when signing out.
+</li>
+<li><code>id</code>, <code>title</code> and <code>at</code> (milliseconds, as from <code>getTime()</code>) are required, and each <code>id</code> only once in the list. <code>path</code> opens when the user taps it. At most 120 characters in <code>title</code> and 300 in <code>body</code> are shown.
+</li>
+<li>Times in the past are skipped. The 60 nearest are kept. <code>dropped</code> counts both. With <code>invalid</code>, nothing was changed.
+</li>
+<li><b>Buttons</b> (feature <code>reminders-buttons</code>): <code>buttons: [{ id: "done", label: "Done" }]</code>, at most 2, and <code>snooze: 10</code> (minutes, 1 to 1440) on an item. They show when the user holds the notification. Snooze is handled on the phone, and nothing is sent. A button sends <code>POST /myframe/reminder</code> with <code>{ "key": "…", "id": "&lt;the reminder's id&gt;", "button": "done" }</code> right away, also when your page is closed; answer <code>200</code> (<code>key</code> is new for each tap, so the same tap arriving twice can be seen). The next time your page is in front, it also gets the event <code>myframe-reminder</code> with <code>detail: { id, button }</code>, so a page without a server, or one that missed the request, still learns of it. A <code>label</code> is at most 24 characters, an <code>id</code> at most 64.
+</li>
+<li><b>The badge</b> is the number on the app icon. iOS asks for it together with notifications. It can be turned off in Settings → Notifications → Windeye. <code>shown</code> says whether it is visible. With fetching, add <code>"badge": 3</code> to the answer below to change it without opening the page.
+</li>
+<li>The text may show on a locked screen. Something changed on another device is not known here until the page opens or the app has fetched the list.
+</li></ul>
+<h3 id="keeping-the-list-fresh">Keeping the list fresh</h3>
+<p>Feature <code>reminders-fetch</code>. Add <code>fetch: true</code> to <code>set</code>, and the app asks your server for the list by itself, without opening the page. A <code>set</code> without it turns this off again.</p>
+<p><b><code>GET /myframe/reminders</code></b> → <code>{ "items": […], "news": [{ "id": "invite-7", "title": "New invitation", "body": "Dinner on Friday", "path": "/meetups/7" }] }</code></p>
+<ul>
+<li><code>items</code> is the same list as in <code>set</code>, with the same rules, and replaces everything. It is required; send <code>[]</code> when there is nothing.
+</li>
+<li><code>badge</code> is optional: the number on the app icon, as <code>badge</code> above.
+</li>
+<li><code>news</code> is optional: things that happened since last time. They are shown at once, at most five per fetch, and each <code>id</code> only once. Leave out what the user has already seen on your page.
+</li>
+<li>The app fetches a couple of seconds after the user leaves it, and whenever iOS wakes it. <b>iOS decides when that is.</b> It may be every half hour or once a day, hours apart is normal, and it may stop if the user swipes the app away. Never promise the user a time.
+</li>
+<li>It also fetches right after an <a href="#controls-a-button-in-control-center">action or a switch</a> run from Control Center, a widget or Shortcuts is answered with <code>200</code>. Reminders no longer in the list are then removed at once, and the badge is set; new ones are planned the next time the app is opened or woken. So a switch that pauses your reminders stops them at once.
+</li>
+<li>No contact, or any answer but 200 with a valid list under 1 MB: what is already planned stays.
+</li>
+<li>The request carries no cookies, only the <a href="#who-is-speaking">token</a> if you gave one. Answer <b>401</b> when it is missing or wrong. Answer within 15 seconds.
+</li>
+<li><code>status</code> gives <code>background</code> (<code>false</code> when the user has turned off Background App Refresh), and with fetching also <code>fetched</code> (when iOS last woke the app and it worked, in milliseconds; missing until then).
+</li></ul>
+<h2 id="calendar-add-an-event"><code>calendar</code>: add an event</h2>
+<p>Opens Apple's own event sheet, already filled in. The user picks the calendar, changes what they like, and taps Add. No permission is needed, and neither the page nor the app can see the calendar.</p>
+<div class="tabell"><table><thead><tr><th><code>do</code></th><th>Answer</th></tr></thead><tbody><tr><td><code>add</code></td><td><code>{ added: true }</code>, or <code>{ error }</code>: <code>cancelled</code>, <code>invalid</code> or <code>failed</code></td></tr></tbody></table></div>
+<pre><code>const r = await bridge.postMessage({ part: "calendar", do: "add", title: "Dinner at Casa Lola",
+  start: new Date(2026, 11, 20, 19).getTime(), place: "Calle Mayor 1", url: "https://example.com/meetups/12" });
+if (r.added) button.textContent = "In your calendar";</code></pre>
+<ul>
+<li><code>title</code> and <code>start</code> (milliseconds) are required. <code>end</code> is one hour later if left out. With <code>allDay: true</code>, <code>start</code> and <code>end</code> are the first and last day, and <code>end</code> may be left out.
+</li>
+<li><code>place</code>, <code>notes</code> and <code>url</code> (<code>https</code> or <code>http</code>) are optional.
+</li>
+<li>With feature <code>calendar-repeat</code>:
+<ul>
+<li><code>alerts: [30, 1440]</code>: at most 2, in minutes before the start (0 is when it starts). For an all-day event they count from midnight at its start, so <code>-540</code> is 09:00 that day.
+</li>
+<li><code>repeat: { every: "week", interval: 2, count: 10 }</code>: <code>every</code> is <code>day</code>, <code>week</code>, <code>month</code> or <code>year</code>; <code>interval</code> 1 to 99 (default 1); end with <code>count</code> (1 to 999) or <code>until</code> (milliseconds), or neither to go on.
+</li>
+<li>The user sees both in the sheet and can change them. An older app ignores the fields.
+</li></ul>
+</li>
+<li><b>The event is a copy.</b> If something changes on your page afterwards, the user must change it in the calendar. The page cannot find, move or delete it later, and adding twice gives two events.
+</li>
+<li>Call it when the user taps something. It cancels a recording that is running. One event at a time; wait for the answer before the next.
+</li></ul>
+<h3 id="a-calendar-of-your-own">A calendar of your own</h3>
+<p>Feature <code>calendar-own</code>. The app makes one calendar for your page and keeps it the same as the list you send. Use it when events should move and disappear by themselves.</p>
+<p>iOS has no permission for "only my own events", so the user must allow full access to the calendar. The app touches only what it put in this calendar itself, and tells your page nothing about the rest unless the user <a href="#calendars-the-user-chooses">chooses to</a>. Prefer <code>add</code> when a single event is enough.</p>
+<div class="tabell"><table><thead><tr><th><code>do</code></th><th>Answer</th></tr></thead><tbody><tr><td><code>status</code></td><td><code>{ status, background }</code>: <code>ready</code>, <code>ask</code> or <code>denied</code>. Also <code>fetched</code>, as for <a href="#keeping-the-list-fresh">reminders</a></td></tr><tr><td><code>allow</code></td><td><code>{ status }</code> after asking the user. Call it when the user turns the calendar on</td></tr><tr><td><code>set</code> with <code>events</code>, and <code>name</code>, <code>color</code>, <code>fetch</code> if you want</td><td><code>{ events, dropped }</code>, or <code>{ error }</code>: <code>ask</code>, <code>denied</code>, <code>invalid</code> or <code>failed</code></td></tr><tr><td><code>remove</code></td><td><code>{ ok: true }</code> or <code>{ error: "failed" }</code>. Call it when the user turns the calendar off or signs out</td></tr></tbody></table></div>
+<pre><code>await bridge.postMessage({ part: "calendar", do: "set", name: "Meetups", color: "#ff9500", events: [
+  { title: "Dinner", start: new Date(2026, 11, 20, 19).getTime(), place: "Casa Lola", path: "/meetups/12" }
+] });</code></pre>
+<ul>
+<li><b><code>set</code> replaces the whole list</b>, at most 500 events (more gives <code>invalid</code>). Events that are unchanged are left alone. Send <code>[]</code> to empty the calendar, and <code>remove</code> to take it away.
+</li>
+<li>Each event has the same fields as in <code>add</code>, <code>alerts</code> included, but no <code>repeat</code> (send each time as its own event; a <code>repeat</code> gives <code>invalid</code>), and <code>path</code> instead of <code>url</code>: the place on your page it belongs to. It must start with <code>/</code>. The calendar shows it as a link, which opens in the browser.
+</li>
+<li><b>One way only.</b> If the user changes one of your events in the calendar, the next <code>set</code> puts it back. Tell them to make changes on your page. Events the user adds to the calendar themselves are left alone, and then <code>remove</code> leaves the calendar too.
+</li>
+<li><code>name</code> and <code>color</code> are used when the calendar is made. The user may change both afterwards. If the user deletes the calendar, the next <code>set</code> makes it again.
+</li>
+<li>It is kept in iCloud if the user has that, and then shows on their other devices and is stored by Apple. Otherwise it stays on the phone. Deleting Windeye does not delete it; <code>remove</code> (or the user turning it off on your page) does. It is never put in another account; without either, <code>set</code> answers <code>failed</code>.
+</li>
+<li>Events more than a year back or three years ahead are skipped and counted in <code>dropped</code>. The calendar alerts only for events you give <code>alerts</code>; for notifications with buttons, use <a href="#reminders-planned-on-the-phone"><code>reminders</code></a>.
+</li>
+<li>If the user changes to another page, the calendar is removed.
+</li></ul>
+<p><b><code>GET /myframe/calendar</code></b> → <code>{ "events": […] }</code>. Add <code>fetch: true</code> to <code>set</code>, and the app asks your server for the list by itself. When it does so, the token and what happens without contact are the same as for <a href="#keeping-the-list-fresh">reminders</a>. A <code>set</code> without it turns this off again.</p>
+<h3 id="calendars-the-user-chooses">Calendars the user chooses</h3>
+<p>Feature <code>calendar-read</code>. Show the user's own calendars on your page, without asking for secret links. The user ticks them in Apple's list, inside the app. <b>Your page learns only about those</b>, not that others exist. Reading only: nothing in them can be changed.</p>
+<div class="tabell"><table><thead><tr><th><code>do</code></th><th>Answer</th></tr></thead><tbody><tr><td><code>choose</code></td><td><code>{ calendars }</code>, or <code>{ error }</code>: <code>cancelled</code>, <code>denied</code> or <code>failed</code>. An empty list means the user wants to share nothing</td></tr><tr><td><code>read</code> with <code>back</code>, <code>ahead</code> and <code>send</code> if you want</td><td><code>{ calendars, events, dropped, from, to, at }</code>, or <code>{ error }</code>: <code>ask</code> (nothing chosen yet), <code>denied</code>, <code>invalid</code> or <code>failed</code></td></tr><tr><td><code>forget</code></td><td><code>{ ok: true }</code>. Forgets the choice and stops sending. Call it when the user signs out</td></tr></tbody></table></div>
+<pre><code>const { calendars } = await bridge.postMessage({ part: "calendar", do: "choose" });        // when the user taps something
+const r = await bridge.postMessage({ part: "calendar", do: "read", back: 30, ahead: 90 });
+if (!r.error) for (const e of r.events) show(e.title, new Date(e.start));</code></pre>
+<ul>
+<li><code>back</code> and <code>ahead</code> are days from today, 0 to 400. Without them, 30 and 90. At most 3000 events are returned, the earliest first; <code>dropped</code> is how many were left out.
+</li>
+<li>A calendar is <code>{ id, name, account, color }</code>. An event is <code>{ id, calendar, title, place, start, end, allDay }</code>, where <code>calendar</code> is the <code>id</code> of its calendar and times are milliseconds. Repeating events come once for each time.
+</li>
+<li>With <code>allDay: true</code> there is also <code>firstDay</code> and <code>lastDay</code> (<code>"2026-12-24"</code>). Use those rather than <code>start</code> and <code>end</code>, so the day is right in every time zone.
+</li>
+<li>Cancelled events and those the user has declined are left out. <b>Notes, guests and links are never included</b>, since they may hold meeting codes and other people's addresses.
+</li>
+<li>The calendar you made with <code>set</code> is left out, even if the user ticks it.
+</li>
+<li><b>Calendars the user does not own</b> are in the list too: subscriptions, shared calendars, birthdays and holidays. The user adds a subscription in the Calendar app; after that it can be ticked like any other. The app cannot add one.
+</li>
+<li>iOS asks for full access to the calendar the first time, as for <a href="#a-calendar-of-your-own">a calendar of your own</a>. <b>Be honest about it:</b> iOS has no "read only", so the app really has full access. The app says so above the list and in Settings, together with what it uses the access for. Say the same on your page; do not call it read-only access. With <code>failed</code>, none of the chosen calendars were found. Keep what you had.
+</li>
+<li><code>read</code> again when the page comes back to the front. It does not tell you about changes by itself.
+</li></ul>
+<p><b><code>POST /myframe/events</code></b> with the same object as <code>read</code> answers → 200. Add <code>send: true</code> to <code>read</code>, and the app sends this to your server by itself, a couple of seconds after the user leaves it and whenever iOS wakes it. <code>send: false</code> turns it off; without <code>send</code>, nothing changes.</p>
+<ul>
+<li>The first copy you send yourself, from the page. The app only sends later ones.
+</li>
+<li>Each one <b>replaces everything</b> you had. Compare <code>at</code> (when it was read), and ignore one that is older than what you have.
+</li>
+<li>The size may be up to about 1 MB. The <a href="#who-is-speaking">token</a> is as for reminders. If it does not arrive, the app does not repeat it until the next time, so show the user how old your copy is.
+</li>
+<li><b>The copy on your server is yours to look after.</b> Say where it is kept, and delete it when <code>choose</code> gives an empty list, when <code>read</code> answers <code>ask</code>, and when the user signs out. If the user changes to another page, the app forgets the choice but cannot delete your copy.
+</li></ul>
+<h2 id="what-your-page-offers-outside-the-page">What your page offers outside the page</h2>
+<p>Widgets and Shortcuts work while your page is closed, so the app asks your server. One file says what there is:</p>
+<p><b><code>GET /myframe.json</code></b> → <code>{ "widgets": [{ "id": "today", "name": "Today" }], "actions": [{ "id": "lights-off", "name": "Lights off" }] }</code></p>
+<ul>
+<li>Both lists are optional. Without the file, the app is only the frame.
+</li>
+<li><code>id</code> may use letters, digits, <code>-</code> and <code>_</code>, at most 64. <code>name</code> is what the user sees when choosing; at most 60 characters are shown. At most 20 widgets and 50 actions are used.
+</li>
+<li>The list may differ from person to person. The request carries no cookies, only the <a href="#who-is-speaking">token</a> if you gave one; answer <b>401</b> when it is missing or wrong.
+</li>
+<li>The app asks when the user chooses, and iOS may have it ask again when it shows the widget's or shortcut's settings. Answer quickly. Keep an <code>id</code> stable: the user's widget and shortcuts remember it.
+</li>
+<li><b>The file can only fill what the app already draws.</b> It cannot add new kinds of widgets or new abilities to the app.
+</li></ul>
+<h2 id="widgets-filled-by-your-server"><code>widgets</code>: filled by your server</h2>
+<p>A widget cannot show a web page; iOS requires the app to draw it. So the app draws a few fixed layouts, and your server fills them with a title, one large value and some lines.</p>
+<p>The user adds the Windeye widget “From your page” and chooses which of yours it shows. Sizes: small, medium and (feature <code>widget-large</code>) large on the Home Screen, and the three on the Lock Screen.</p>
+<p><b><code>GET /myframe/widget/&lt;id&gt;</code></b> → <code>{ "title": "Today", "value": 3, "unit": "tasks", "lines": ["09:00 Dentist", "Buy milk"], "path": "/#today", "refresh": 30 }</code></p>
+<div class="tabell"><table><thead><tr><th>Field</th><th></th></tr></thead><tbody><tr><td><code>title</code></td><td>Small heading. The <code>name</code> from the list is used without it. At most 40 characters</td></tr><tr><td><code>value</code></td><td>The large one: a number or a short text, at most 12 characters. Leave it out, and the lines get the room</td></tr><tr><td><code>unit</code></td><td>Small text after the value, at most 20 characters</td></tr><tr><td><code>lines</code></td><td>Up to 12 lines of at most 80 characters. How many are shown depends on the size: one to five, and up to twelve in the large one</td></tr><tr><td><code>path</code></td><td>The place on your page that opens when the user taps the widget. It must start with <code>/</code></td></tr><tr><td><code>refresh</code></td><td>Minutes until you would like to be asked again, 15 to 1440. 30 without it</td></tr><tr><td><code>private</code></td><td><code>true</code> hides the content while the phone is locked</td></tr></tbody></table></div>
+<ul>
+<li>Send at least one of <code>title</code>, <code>value</code>, <code>lines</code>, <code>items</code> and <code>chart</code>. Plain text only: no pictures, colours or markup. The background is your page's <code>theme-color</code>.
+</li>
+<li><b>iOS decides when the widget is refreshed.</b> <code>refresh</code> is a wish. A widget that is looked at often gets more; expect anything from a quarter of an hour to several hours. Never show something as “now” without a time if it matters.
+</li>
+<li>When something has changed and your page is open, say so: <code>{ part: "widgets", do: "reload" }</code> → <code>{ ok: true }</code>. Usually the widgets are fetched again at once.
+</li>
+<li>401: the widget asks the user to open the app and sign in. 404: it says the content is gone. No contact: it shows what it had, with the time it is from.
+</li>
+<li>Answer within 15 seconds. The widget's process is small and short-lived; do the slow work before you are asked.
+</li>
+<li>Everything in a widget can be read by anyone who sees the screen. Use <code>private</code> for anything you would not show on a locked phone.
+</li></ul>
+<h3 id="more-layouts-items-chart-and-action">More layouts: <code>items</code>, <code>chart</code> and <code>action</code></h3>
+<p>Three optional fields in the same answer. An older app ignores them, so keep sending <code>lines</code> as well if the widget should make sense there. <code>features</code> in <a href="#app-what-can-this-app-do"><code>app</code> <code>info</code></a> has <code>widgets-items</code>, <code>widgets-chart</code> and <code>widgets-action</code> when the app knows them.</p>
+<pre><code>{ "title": "Today", "value": 2, "unit": "tasks",
+  "items": [{ "id": "t1", "text": "09:00 Dentist", "done": false }, { "id": "t2", "text": "Buy milk", "done": true }, { "text": "Overdue: 1" }],
+  "chart": { "values": [3, 5, 2, 8, 6, 4, 7], "kind": "bars" },
+  "action": { "id": "lights-off", "label": "Lights off" } }</code></pre>
+<div class="tabell"><table><thead><tr><th>Field</th><th></th></tr></thead><tbody><tr><td><code>items</code></td><td>Up to 12 of <code>{ id, text, done }</code>, shown <b>instead of</b> <code>lines</code>. <code>text</code> is at most 80 characters. An item with an <code>id</code> (at most 64 characters) gets a ring the user can tap on the Home Screen; one without is a plain line. <code>done</code> draws it ticked and struck through</td></tr><tr><td><code>chart</code></td><td><code>{ values, kind }</code>: up to 60 numbers, oldest first, and <code>kind</code> <code>"line"</code> (default) or <code>"bars"</code>. Only the shape is drawn, with no axes or numbers, so say what it is in <code>title</code>, <code>value</code> and <code>unit</code>. Bars start at zero; a line is scaled between its lowest and highest value. In the small widget the chart takes the place of the lines. Not drawn on the Lock Screen</td></tr><tr><td><code>action</code></td><td><code>{ id, label }</code>: a button on the Home Screen sizes that runs <a href="#actions-shortcuts-and-siri"><code>POST /myframe/action/&lt;id&gt;</code></a>, exactly as the shortcut does, without <code>input</code>. <code>label</code> is at most 24 characters. The action need not be in your list</td></tr></tbody></table></div>
+<p><b>A tap on a ring</b> sends <code>POST /myframe/widget/&lt;id&gt;/item</code> with <code>{ "key": "…", "item": "t1", "done": true }</code>. <code>done</code> is the state the user wants. Do it and answer 200; what you answer is not read. The widget then fetches <code>GET /myframe/widget/&lt;id&gt;</code> again and draws what you say, so the ring changes only when your server has changed it.</p>
+<ul>
+<li><code>key</code> is unique for each tap. The same tap may arrive twice; setting an item that is already <code>done</code> to <code>done</code> again must change nothing.
+</li>
+<li>Keep ticked items in the answer for a while (with <code>done: true</code>), so a tap by mistake can be undone the same way.
+</li>
+<li>A tap on a ring or on the button does not open the app. The rest of the widget still opens <code>path</code>.
+</li>
+<li>The answer to an <code>action</code> is not shown in a widget. Let the next <code>GET</code> show what happened.
+</li>
+<li>Rings and the button are on the Home Screen sizes only. The Lock Screen shows <code>items</code> as plain text.
+</li>
+<li>Anyone who can see the Home Screen of an unlocked phone can tap. Use this for things that are harmless to do twice or by mistake.
+</li></ul>
+<h3 id="widgets-from-the-page-no-server-needed">Widgets from the page: no server needed</h3>
+<p>Feature <code>widgets-local</code>. A page that keeps its data on the phone, or has no server at all, can hand the widget content to the app while the page is open. The app keeps it on the phone and the widgets read it from there.</p>
+<p><code>{ part: "widgets", do: "put", list: [{ id: "today", name: "Today" }], content: { today: { title: "Today", items: [{ id: "t1", text: "09:00 Dentist", done: false }], path: "/" } } }</code> → <code>{ ok: true, count: 1 }</code></p>
+<ul>
+<li><code>list</code> is what the user chooses between, as <code>widgets</code> in <code>/myframe.json</code>. <code>content</code> has one entry per <code>id</code>, with the same fields as an answer from <code>GET /myframe/widget/&lt;id&gt;</code>, including <code>items</code> and <code>chart</code>.
+</li>
+<li>At most 20 widgets are kept; more are left out, and <code>count</code> says how many were taken. Each one's content may be at most 16 KB as JSON. A missing <code>name</code> or <code>content</code>, an invalid <code>id</code>, content that is too large, or content that is not plain JSON (a <code>Date</code>, <code>NaN</code> or <code>Infinity</code>) rejects the promise with <code>invalid</code>, and nothing is changed.
+</li>
+<li>Each <code>put</code> replaces everything the page gave before. Call it whenever what the widgets show has changed, and when the page opens.
+</li>
+<li><b>From the first <code>put</code>, your server is no longer asked for widgets</b>: neither the <code>widgets</code> in <code>/myframe.json</code> nor <code>/myframe/widget/&lt;id&gt;</code>. <code>/myframe.json</code> is still asked for the <code>actions</code>, which controls use too. <code>{ part: "widgets", do: "clear" }</code> → <code>{ ok: true }</code> removes what the page gave and hands the widgets back to the server.
+</li>
+<li>The content cannot change while the page is closed, so do not put anything in it that goes stale within the day without saying when it is from.
+</li>
+<li><b>Ticking in the widget.</b> A tap on a ring changes the copy on the phone at once, and is remembered. Fetch the taps when the page opens and when it becomes visible again: <code>{ part: "widgets", do: "taps" }</code> → <code>{ taps: [{ widget: "today", item: "t1", done: true, time: "2026-12-19T18:46:14Z" }] }</code>. They are handed over once, oldest first, and at most the 100 latest are kept. Apply them to your own data and call <code>put</code> again.
+</li>
+<li><code>action</code> in a widget goes to your server (<code>POST /myframe/action/&lt;id&gt;</code>), or, on a page without one, to an action you gave with <a href="#talk-control-center-and-sharing-with-no-server"><code>local</code></a>.
+</li>
+<li>Everything stays on the phone, per origin, and “Reset permissions” removes it.
+</li></ul>
+<p>The everyday app in “Try an example” is such a page.</p>
+<h3 id="talk-control-center-and-sharing-with-no-server">Talk, Control Center and sharing with no server</h3>
+<p>Feature <code>local</code>. The same idea as <code>widgets-local</code>, for the rest of what works while your page is closed: <a href="#talk-the-action-button"><code>talk</code></a> (the Action button and “Ask the Page”), <a href="#actions-shortcuts-and-siri">actions</a> and <a href="#a-switch">switches</a> in Control Center and Shortcuts, and <a href="#share-from-other-apps">sharing</a> from other apps. The page tells the app what it offers while it is open. The app answers by itself, keeps what happened on the phone, and hands it to the page the next time it opens.</p>
+<p><code>{ part: "local", do: "put", actions: [{ id: "lights", name: "Hall light", toggle: true, on: false, icon: "light" }, { id: "inbox", name: "Add to Inbox", answer: "Added." }], talk: { answer: "Saved. Open the app to see it.", path: "/#inbox" }, share: { answer: "Saved." } }</code> → <code>{ ok: true }</code></p>
+<ul>
+<li><code>actions</code> are as in <code>/myframe.json</code>, at most 20. A switch (<code>toggle: true</code>) has its state in <code>on</code>; the app changes it when the user flips it, so <code>put</code> it again when it changes on the page. <code>answer</code> (at most 300 characters) is what Shortcuts and Siri say; without it, “Done.”
+</li>
+<li>A switch that pauses your reminders can say so with <code>pauses: "reminders"</code>. When the user turns it off from Control Center, a widget or Shortcuts, the app removes the reminders it has planned for your page at once, since it cannot ask a server for a new list. When it is turned on again, give the app your list the next time the page opens, as usual with <a href="#reminders-planned-on-the-phone"><code>reminders</code> <code>set</code></a>.
+</li>
+<li><code>talk</code> and <code>share</code> are optional: leave one out, and the app does not take it. <code>answer</code> is what the user sees on the Lock Screen or in the share sheet; <code>path</code> is where a tap on the answer opens the page.
+</li>
+<li>Each <code>put</code> replaces what the page gave before. <b>From then on, your server is not asked for what you gave</b>: with <code>actions</code>, not for the actions in <code>/myframe.json</code> or <code>/myframe/action/&lt;id&gt;</code>; with <code>talk</code>, not for <code>/myframe/talk</code>; with <code>share</code>, not for <code>share</code> in <code>/myframe.json</code> or <code>/myframe/share</code>. What you leave out is still asked of your server, if there is one. <code>{ part: "local", do: "clear" }</code> → <code>{ ok: true }</code> hands all of it back to the server.
+</li>
+<li><b>What happened.</b> <code>{ part: "local", do: "take" }</code> → <code>{ events: [{ kind: "talk", text: "Buy milk", key: "…", time: "2026-12-20T09:14:02Z" }, { kind: "action", id: "lights", on: true, time: "…" }, { kind: "share", title: "…", text: "…", url: "https://…", time: "…" }] }</code>. An action run from Shortcuts with text has it in <code>input</code>. Events are handed over once, oldest first, and at most the 50 latest are kept. Call <code>take</code> when the page opens and when it becomes visible again; the app also sends the event <code>myframe-local</code> on <code>window</code> when something is waiting.
+</li>
+<li>“Talk” has no one to think about what was said: the text is kept as it is, and the answer is the one you gave. Sharing takes the title, text and link; pictures and files need a server, and the user is told so before sending.
+</li>
+<li>Everything stays on the phone, per origin, and “Reset permissions” removes it. Nothing is sent anywhere.
+</li></ul>
+<p>The everyday app in “Try an example” is such a page: what you say, flip or share ends up in its Inbox.</p>
+<h2 id="controls-a-button-in-control-center"><code>controls</code>: a button in Control Center</h2>
+<p>The app has a control called “Run Action” (“Kjør handling” on a Norwegian phone). The user adds it in Control Center, on the Lock Screen or on the Action button, and picks one of the <a href="#actions-shortcuts-and-siri"><code>actions</code></a> in your list. A tap sends <code>POST /myframe/action/&lt;id&gt;</code> with <code>{ "key": "…" }</code> and no <code>input</code>, without opening the app. The control shows the action's <code>name</code>; the answer is not shown.</p>
+<p>There is nothing new for your server to do: if it has <code>actions</code>, they can be chosen here. <code>features</code> has <code>controls</code>. iOS asks the user to unlock the phone first when the control is used from the Lock Screen.</p>
+<h3 id="a-switch">A switch</h3>
+<p>Feature <code>controls-toggle</code>. For something that is on or off, such as a light or a holiday mode, mark the action with <code>"toggle": true</code> in <code>/myframe.json</code>: <code>{ "id": "porch", "name": "Porch light", "toggle": true }</code>. The app then has a second control, “Switch” (“Bryter”), where the user picks one of those.</p>
+<ul>
+<li><b><code>GET /myframe/action/&lt;id&gt;</code></b> → <code>{ "on": true }</code>. iOS asks when the control is shown. Answer within 10 seconds; with no answer, the last known state is shown.
+</li>
+<li><b><code>POST /myframe/action/&lt;id&gt;</code></b> with <code>{ "key": "…", "on": false }</code> → <code>{ "on": false }</code> when the user flips it. <code>on</code> in the answer is optional, and says what it became. Answer as for actions, with the same <code>key</code> rule.
+</li>
+<li>The state is your server's. If it changes elsewhere, call <code>{ part: "controls", do: "reload" }</code> from your page (→ <code>{ ok: true }</code>), and iOS asks again.
+</li>
+<li>The same action may still be run as a shortcut, with no <code>on</code>. An older app ignores <code>toggle</code> and shows it as a plain action.
+</li>
+<li><b>The icon</b> (<code>"icon"</code> next to <code>"toggle"</code>): one of <code>light</code>, <code>plug</code>, <code>heat</code>, <code>fan</code>, <code>lock</code>, <code>door</code>, <code>blinds</code>, <code>alarm</code>, <code>bell</code>, <code>away</code>, <code>sleep</code>, <code>charge</code>, <code>water</code>, <code>sound</code> and <code>power</code>. Each has one picture for on and one for off: <code>lock</code> is locked when on, <code>door</code> is open when on, and <code>blinds</code> are drawn (closed) when on. <code>charge</code> and <code>power</code> are drawn in the app's square. With no icon or a name the app does not know, the control shows the app's square when on, and the same square with a pause sign where a notification count would be when off. The names are the app's, not Apple's symbol names, and none is ever removed; new ones may come. The app remembers the icons and looks at <code>/myframe.json</code> again at most once an hour, so a new icon can take that long to show.
+</li></ul>
+<h2 id="actions-shortcuts-and-siri"><code>actions</code>: Shortcuts and Siri</h2>
+<p>The app has a shortcut called “Run Action” (“Kjør handling” on a Norwegian phone). The user picks one of the actions you list in <a href="#what-your-page-offers-outside-the-page"><code>/myframe.json</code></a>, and can then run it from the Shortcuts app, Siri, the Home Screen, or an automation such as “when I come home”.</p>
+<p><b><code>POST /myframe/action/&lt;id&gt;</code></b> with <code>{ "key": "…", "input": "…" }</code> → <code>{ "answer": "The lights are off." }</code></p>
+<ul>
+<li><code>key</code> is unique for each run. <b>If the same key arrives again, do nothing and give the same answer.</b>
+</li>
+<li><code>input</code> is there only when the user's shortcut gives the action a text, at most 4000 characters.
+</li>
+<li><code>answer</code> is optional plain text, at most 600 characters. It is shown or spoken, and handed on to the next step in the user's shortcut.
+</li>
+<li>Answer within 25 seconds. iOS stops a shortcut that takes longer.
+</li>
+<li>401, 404 and other errors work as for <a href="#talk-the-action-button"><code>talk</code></a>, but nothing is kept and sent later: the user sees that it failed.
+</li>
+<li><b>Here your server may change things.</b> The user chose the action and ran it, which is the approval. Still, make each action do one clear thing that its <code>name</code> says, and keep anything that cannot be undone on your page.
+</li></ul>
+<h2 id="ask-a-question-from-shortcuts"><code>ask</code>: a question from Shortcuts</h2>
+<p>The app has a second shortcut, “Ask the Page” (“Spør siden” on a Norwegian phone), which can also be started by asking Siri. It sends a text to <a href="#talk-the-action-button"><code>POST /myframe/talk</code></a> and waits for the answer from <code>GET /myframe/talk/&lt;id&gt;</code>, exactly as the Action button does. If your page answers those two, this works with nothing new.</p>
+<ul>
+<li>The answer comes back as text to the shortcut. With <code>proposals</code>, they are listed after the answer, with a note to approve them in the app. Nothing is approved from here.
+</li>
+<li>The app waits about 25 seconds. A later answer is on your page, at the <code>path</code> you gave.
+</li></ul>
+<h2 id="codes-qr-and-bar-codes"><code>codes</code>: QR and bar codes</h2>
+<p>The camera opens full screen and closes at the first code it reads. Nothing is stored; your page gets the text in the code.</p>
+<div class="tabell"><table><thead><tr><th><code>do</code></th><th>Answer</th></tr></thead><tbody><tr><td><code>status</code></td><td><code>{ status }</code>: <code>ready</code>, <code>denied</code> or <code>unavailable</code> (no camera, such as the simulator)</td></tr><tr><td><code>scan</code></td><td><code>{ text, type }</code>, or <code>{ error }</code>: <code>cancelled</code>, <code>denied</code>, <code>unavailable</code> or <code>failed</code></td></tr><tr><td><code>scan</code> with <code>multiple: true</code> (feature <code>codes-multiple</code>)</td><td><code>{ codes: [{ text, type }] }</code> when the user taps Done, or <code>{ error }</code> as above</td></tr><tr><td><code>image</code> with <code>image</code> (base64 of a picture, feature <code>codes-image</code>)</td><td><code>{ codes: [{ text, type }] }</code>, empty when none were found, or <code>{ error }</code>: <code>invalid</code> or <code>failed</code></td></tr></tbody></table></div>
+<pre><code>const { text, type, error } = await bridge.postMessage({ part: "codes", do: "scan" });</code></pre>
+<ul>
+<li><code>type</code> is the kind of code in lower case, such as <code>qr</code>, <code>ean13</code>, <code>code128</code>, <code>pdf417</code>, <code>datamatrix</code> or <code>aztec</code>. Expect kinds you do not know.
+</li>
+<li><code>types: ["qr"]</code> reads QR codes only. Without it, every kind the phone knows is read.
+</li>
+<li>With <code>multiple</code>, the camera stays open and gives a small tap for each new code, until the user taps Done or 50 are read. The same code is listed once.
+</li>
+<li><code>image</code> reads the codes in a picture your page already has, for example from <code>&lt;input type="file" accept="image/*"&gt;</code>, with no camera and no permission. The base64 may be up to 30,000,000 characters (about 22 MB of picture); more gives <code>invalid</code>. At most 50 codes.
+</li>
+<li><code>text</code> is at most 4000 characters. <b>A code is something a stranger wrote.</b> Never open an address or run anything from it without showing the user what it says.
+</li>
+<li>Call it when the user taps something. It cancels a recording that is running.
+</li></ul>
+<h2 id="contacts-pick-one"><code>contacts</code>: pick one</h2>
+<p><code>{ part: "contacts", do: "pick" }</code> → <code>{ name, organization, phones: [{ label, value }], emails: [{ label, value }] }</code>, or <code>{ error }</code>: <code>cancelled</code> or <code>failed</code>.</p>
+<p>Apple's own list is shown, and your page gets the one contact the user taps. The app has no access to the contacts, so iOS asks nothing and there is nothing to allow. <code>label</code> is in the phone's language (“mobile”, “work”) and may be empty.</p>
+<p>With feature <code>contacts-more</code>:</p>
+<ul>
+<li>Each contact also has <code>addresses: [{ label, street, postalCode, city, country, text }]</code>, where <code>text</code> is the whole address as the phone writes it on an envelope.
+</li>
+<li>With <code>multiple: true</code> the user ticks several and taps Done, and the answer is <code>{ contacts: [ … ] }</code>, each as above, at most 100.
+</li></ul>
+<h2 id="photos-add-save-a-picture"><code>photos-add</code>: save a picture</h2>
+<p><code>{ part: "photos", do: "save", image }</code> → <code>{ ok: true }</code>, or <code>{ error }</code>: <code>denied</code>, <code>invalid</code> or <code>failed</code>.</p>
+<p><code>image</code> is a JPEG, PNG or HEIC as base64, at most 30 MB. With feature <code>photos-video</code> it may also be a video (MP4 or MOV), within the same limit. iOS asks once whether the app may <b>add</b> pictures. It can never read them, and your page cannot find out what is in Photos. Call it when the user taps something.</p>
+<h2 id="haptics-and-awake"><code>haptics</code> and <code>awake</code></h2>
+<p><code>{ part: "haptics", do: "play", kind }</code> → <code>{ ok: true }</code>, or <code>{ error: "invalid" }</code> for a kind the app does not know.</p>
+<p><code>kind</code> is <code>tap</code>, <code>thud</code>, <code>select</code>, <code>success</code>, <code>warning</code> or <code>error</code>. Use it sparingly, as an answer to something the user did. The phone stays quiet when the user has turned vibration off.</p>
+<p><code>{ part: "screen", do: "awake", on: true }</code> → <code>{ on: true }</code>, or <code>{ error: "invalid" }</code> without <code>on</code>. The screen stays on while the app is in front. It ends when you send <code>on: false</code>, and when the page is loaded again.</p>
+<p>Turn it on for a dashboard on the wall or a recipe, not for every page: it drains the battery.</p>
+<h2 id="lock-face-id"><code>lock</code>: Face ID</h2>
+<p>The page can lock itself. The app then covers the page until the user has shown their face, finger or passcode: when the app starts, and when it has been away longer than you say.</p>
+<p>The app only learns whether it went well.</p>
+<div class="tabell"><table><thead><tr><th><code>do</code></th><th>Answer</th></tr></thead><tbody><tr><td><code>status</code></td><td><code>{ kind, on, after }</code>, without <code>after</code> while the lock is off. <code>kind</code> is <code>face</code>, <code>touch</code>, <code>optic</code>, <code>passcode</code>, or <code>none</code> when the phone has no passcode and nothing can be locked</td></tr><tr><td><code>set</code> with <code>on</code>, and <code>after</code> in seconds (0 to 3600, 60 without it)</td><td>The same as <code>status</code>, or <code>{ error }</code>: <code>cancelled</code>, <code>unavailable</code> or <code>invalid</code></td></tr><tr><td><code>check</code></td><td><code>{ ok: true }</code>, or <code>{ error }</code>: <code>cancelled</code> or <code>unavailable</code></td></tr></tbody></table></div>
+<ul>
+<li><b>Turning the lock on and turning it off both ask for proof</b>, so nobody else can turn it off. It is remembered for each page.
+</li>
+<li>While the lock is on, the page is also covered as soon as the app leaves the screen, so it does not show in the app switcher.
+</li>
+<li><code>check</code> asks once, with the lock on or off. Use it before something sensitive, such as showing a code. It proves that the person holding the phone can unlock it, not who they are; your server still decides what they may do.
+</li>
+<li>The lock covers the page. <b>It does not cover the rest:</b> <a href="#widgets-filled-by-your-server">widgets</a> (use <code>private</code>), reminders, the answer on the Lock Screen from <a href="#talk-the-action-button"><code>talk</code></a>, and Shortcuts. Leave out of those what the lock is meant to hide.
+</li></ul>
+<h2 id="zones-arriving-and-leaving"><code>zones</code>: arriving and leaving</h2>
+<p>Your page gives the app a few circles on the map. iOS watches them itself, also when the app is closed, and wakes the app when the phone crosses an edge. The app then tells your server which zone and which way. <b>It never sends where the phone is</b>, and it does not follow the phone between zones.</p>
+<p><code>{ part: "zones", do: "status" }</code> → <code>{ status: "ready", zones: ["home"], inside: ["home"] }</code></p>
+<p><code>{ part: "zones", do: "set", zones: [{ id: "home", lat: 59.91, lon: 10.75, radius: 150 }] }</code> → <code>{ ok: true, status: "ready" }</code> or <code>{ error: "denied" | "limited" | "invalid" | "unavailable" }</code></p>
+<ul>
+<li><code>set</code> replaces the whole list. An empty list stops everything. At most 10 zones; <code>id</code> is a short name of letters, digits, <code>-</code> and <code>_</code>.
+</li>
+<li><code>radius</code> is in metres, 150 if left out, and kept between 100 and 5000. Smaller circles are not reliable.
+</li>
+<li><code>status</code> is <code>ready</code>, <code>ask</code> (a question will come), <code>limited</code> (the user allows location only while the app is open, or has turned off Precise Location, so zones cannot work; they can change it in Settings), <code>denied</code> or <code>unavailable</code>.
+</li>
+<li>iOS asks twice: first for location while the app is used, then for “Always”. iOS decides when the second question is shown, and may show it later. Until then <code>set</code> answers <code>limited</code>. Call <code>set</code> when the user taps something, and say on the page why first.
+</li>
+<li><code>inside</code> is what the phone believes right now. Setting a zone the phone is already inside gives no crossing.
+</li></ul>
+<p><b><code>POST /myframe/zone</code></b> with <code>{ "key": "…", "zone": "home", "event": "enter", "at": "2026-12-19T15:04:05Z" }</code> → any answer with status 200</p>
+<ul>
+<li><code>event</code> is <code>enter</code> or <code>exit</code>. <code>at</code> is when the phone noticed, which can be a few minutes after it happened.
+</li>
+<li><code>key</code> is unique for each crossing. <b>If the same key arrives again, do nothing new.</b> Without an answer the app keeps the crossing (the 50 latest) and sends it again at the next crossing or the next time the app starts; 5xx and 429 count as no answer.
+</li>
+<li>The <a href="#who-is-speaking">token</a> is sent if you gave one. Without it your server cannot know whose phone it is.
+</li>
+<li>With <code>zones-notify</code> in <code>features</code>, your answer may carry a notification to show at once: <code>{ "notify": { "title": "At the shop", "body": "Buy milk", "path": "/#list" } }</code>. <code>title</code> is needed, at most 120 characters; <code>body</code> at most 300; a tap opens <code>path</code> on your page. It is shown only if the user has allowed your page to send <a href="#reminders-planned-on-the-phone">notifications</a> (<code>reminders</code> <code>allow</code>); otherwise it is dropped without a word. This is how a reminder can be tied to a place without a push server.
+</li>
+<li>The edge of a zone is not sharp: a phone standing near it can cross several times. Do not notify about the same zone twice within a few minutes.
+</li>
+<li>If the page is open, it also gets the event <code>myframe-zone</code> on <code>window</code> with <code>detail: { zone, event, at }</code>.
+</li>
+<li>A crossing says that a phone was there, not that the person was. Do not unlock doors on it alone.
+</li>
+<li>The zones are the page's: when the user chooses another page or resets permissions, they are removed.
+</li></ul>
+<h2 id="nfc-read-a-tag"><code>nfc</code>: read a tag</h2>
+<p>Like Web NFC on Android. Apple's sheet comes up, the user holds the top of the phone to the tag, and your page gets what is on it. No permission question.</p>
+<p><code>{ part: "nfc", do: "status" }</code> → <code>{ status: "ready" | "unavailable" }</code></p>
+<p><code>{ part: "nfc", do: "scan", message: "Hold the phone near the tag" }</code> → <code>{ serial: "04:a2:3b:5c:7d:80:00", writable: true, capacity: 492, records: [{ type: "url", url: "https://…" }, { type: "text", text: "…", lang: "en" }] }</code> or <code>{ error: "cancelled" | "timeout" | "unavailable" | "busy" | "failed" }</code></p>
+<ul>
+<li><code>message</code> is the text in the sheet, at most 80 characters.
+</li>
+<li><code>serial</code> is the tag's own number, as in Web NFC. It tells two tags with the same content apart. It can be copied onto another tag, so it is a name for the tag, not proof of anything.
+</li>
+<li><code>writable</code> is <code>true</code> when the tag can be written to (with another app); <code>capacity</code> is then how many bytes fit. A tag without NDEF still gives <code>serial</code>, with <code>writable: false</code> and no records.
+</li>
+<li>A record is one of:
+<ul>
+<li><code>{ type: "url", url }</code>
+</li>
+<li><code>{ type: "text", text, lang }</code>
+</li>
+<li><code>{ type: "mime", mime, data }</code>: <code>data</code> is base64, for example JSON your page wrote (<code>mime: "application/json"</code>). A <code>text/…</code> type comes as <code>type: "text"</code> with <code>text</code> and <code>mime</code>.
+</li>
+<li><code>{ type: "other", kind, recordType, data }</code>: <code>kind</code> is <code>external</code>, <code>well-known</code>, <code>empty</code> or <code>unknown</code>.
+</li></ul>
+</li></ul>
+<p>  <code>data</code> is left out when it is over 8 KB. At most 20 records; an empty tag gives an empty list.</p>
+<ul>
+<li><b>The app never locks a tag</b>, since that cannot be undone.
+</li>
+<li>Only tags with NDEF can be read: stickers, cards and key rings sold as NFC tags (NTAG, MIFARE Ultralight, ISO 15693 and Type 4). Not bank cards, passports or door cards.
+</li>
+<li>A tag anyone can reach can be rewritten by anyone, with any NFC app. Treat what you read as content, and never as proof of who is holding the phone.
+</li>
+<li>To let a tag start something with the app closed, the user makes an automation in Shortcuts (“NFC”) that runs one of your <a href="#actions-shortcuts-and-siri">actions</a>.
+</li></ul>
+<h2 id="motion-steps-and-what-the-user-is-doing"><code>motion</code>: steps and what the user is doing</h2>
+<p><code>{ part: "motion", do: "status" }</code> → <code>{ status: "ready" | "ask" | "denied" | "unavailable" }</code></p>
+<p><code>{ part: "motion", do: "steps", from: 1797634800000, to: 1797669700000 }</code> → <code>{ steps: 4210, distance: 3100, floorsUp: 4, floorsDown: 3, from: …, to: … }</code> or <code>{ error: "denied" | "invalid" | "unavailable" | "failed" }</code></p>
+<p><code>{ part: "motion", do: "now" }</code> → <code>{ kind: "walking", confidence: "high" }</code></p>
+<ul>
+<li><code>from</code> and <code>to</code> are milliseconds, as <code>Date.now()</code>. Left out, you get today from midnight until now. The phone remembers seven days; an older <code>from</code> is moved, and the answer says what you got.
+</li>
+<li><code>distance</code> is metres. <code>distance</code> and the floors are left out when the phone does not measure them.
+</li>
+<li><code>kind</code> is <code>still</code>, <code>walking</code>, <code>running</code>, <code>cycling</code>, <code>driving</code> or <code>unknown</code>. <code>confidence</code> is <code>low</code>, <code>medium</code> or <code>high</code>.
+</li>
+<li>Only when your page asks, and only while it is open. The app sends nothing to your server by itself.
+</li>
+<li>These are the phone's own counts. Steps from a watch, sleep and pulse belong to Health, which the app does not read.
+</li></ul>
+<h2 id="bluetooth-your-own-devices"><code>bluetooth</code>: your own devices</h2>
+<p>Sensors, lights, scales and other things that speak Bluetooth LE. It works like Web Bluetooth: you say which services you want, the app shows its own list of what is nearby, and your page gets only the device the user picks. Only while your page is open: everything is disconnected when the page reloads, and the app sends nothing to your server by itself.</p>
+<div class="tabell"><table><thead><tr><th><code>do</code></th><th>Send</th><th>Answer</th></tr></thead><tbody><tr><td><code>status</code></td><td></td><td><code>{ status, devices: [{ id, name, services, connected }] }</code>. <code>status</code> is <code>ready</code>, <code>ask</code>, <code>denied</code>, <code>off</code> (Bluetooth is turned off) or <code>unavailable</code></td></tr><tr><td><code>pick</code></td><td><code>services: ["180d"]</code>, optional <code>name: "Polar"</code> or <code>all: true</code></td><td><code>{ id, name }</code> or <code>{ error }</code></td></tr><tr><td><code>connect</code></td><td><code>id</code></td><td><code>{ ok: true, services: [{ uuid, characteristics: [{ uuid, read, write, notify }] }] }</code></td></tr><tr><td><code>read</code></td><td><code>id</code>, <code>service</code>, <code>characteristic</code></td><td><code>{ value }</code></td></tr><tr><td><code>write</code></td><td>the same, and <code>value</code>; optional <code>response: false</code></td><td><code>{ ok: true }</code></td></tr><tr><td><code>notify</code></td><td>the same, and <code>on: true</code> or <code>false</code> (required)</td><td><code>{ ok: true, on }</code></td></tr><tr><td><code>disconnect</code></td><td><code>id</code></td><td><code>{ ok: true }</code></td></tr><tr><td><code>forget</code></td><td><code>id</code></td><td><code>{ ok: true }</code></td></tr><tr><td><code>watch</code></td><td><code>id</code>, and <code>on: true</code> or <code>false</code> (feature <code>bluetooth-watch</code>)</td><td><code>{ ok: true, on }</code></td></tr></tbody></table></div>
+<ul>
+<li><code>services</code> is 1 to 10 UUIDs, short (<code>"180d"</code>) or whole, and is <b>all your page may touch on that device</b>. To use more, call <code>pick</code> again.
+</li>
+<li>Without <code>name</code>, the list shows devices that announce one of the services. Many cheap devices do not announce them; give <code>name</code>, and the list shows devices whose name starts with it instead. With <code>all: true</code> (feature <code>bluetooth-all</code>), it shows every device nearby that has a name, like <code>acceptAllDevices</code> in Web Bluetooth. Either way your page can touch only the <code>services</code> it listed.
+</li>
+<li>Devices already connected to the phone do not advertise; the list shows them when they have one of the services (with <code>all: true</code>, also when they have device information or battery). Apple's own devices (AirPods, Apple Watch) may show as connected, but share almost nothing with apps; AirTag never shows. Speakers, headphones and cars mostly use Bluetooth Classic, which iPhone gives to no app.
+</li>
+<li><code>value</code> is base64, at most 512 bytes for <code>write</code>. <code>response: false</code> writes without waiting for the device to confirm; then <code>value</code> must fit in one packet (often 20 to 244 bytes), or the answer is <code>invalid</code>.
+</li>
+<li><b>Devices that only broadcast.</b> Many thermometers, scales and tags never take a connection; they send their readings in the open. After <code>pick</code>, call <code>watch</code> with <code>on: true</code> instead of <code>connect</code>. Each time the device is heard, at most once a second, the event <code>myframe-bluetooth</code> arrives with <code>detail: { id, advertisement: { rssi, name, txPower, manufacturer, serviceData } }</code>. <code>manufacturer</code> is <code>{ "0499": "&lt;base64&gt;" }</code>: the company number as four hex digits, and the bytes after it. <code>serviceData</code> is <code>{ "181a": "&lt;base64&gt;" }</code>, only for services your page listed in <code>pick</code>. Fields the device does not send are left out. Watching uses the radio, so turn it off when the reading is not shown; it stops when the page reloads or the app leaves the screen.
+</li>
+<li>With <code>notify</code> on, each new value arrives as the event <code>myframe-bluetooth</code> on <code>window</code> with <code>detail: { id, service, characteristic, value }</code>. A lost connection arrives as <code>detail: { id, disconnected: true }</code>.
+</li>
+<li>The app remembers the devices picked for your page, so the next time you call <code>connect</code> with the <code>id</code> from <code>status</code>. The <code>id</code> belongs to this phone and this app; it is not the device's address.
+</li>
+<li><code>error</code> is <code>denied</code>, <code>off</code>, <code>unavailable</code>, <code>cancelled</code>, <code>invalid</code>, <code>unknown</code> (not picked for your page, not connected, <code>on</code> missing in <code>notify</code>, or no such characteristic), <code>busy</code> (the same call is already waiting), <code>timeout</code>, <code>disconnected</code> or <code>failed</code>.
+</li>
+<li>Keyboards and mice (<code>1812</code>) and security keys (<code>fffd</code>, <code>fff9</code>) cannot be asked for.
+</li>
+<li>A device answers whoever is near it. Treat what you read as content, not as proof of anything.
+</li></ul>
+<h2 id="share-from-other-apps"><code>share</code>: from other apps</h2>
+<p>The app is in the share sheet of other apps. The user sees what is being sent and where, and taps Send. It goes straight to your server, also when your page is closed.</p>
+<p>Windeye is always in the share sheet while a page is chosen. If your page does not take shared things, answer <code>404</code>, and the user is told so. (<code>"share": true</code> in <code>/myframe.json</code> is allowed but not needed.)</p>
+<p><b><code>POST /myframe/share</code></b> with <code>{ "key": "…", "title": "…", "text": "…", "url": "https://…", "images": [{ "image": "…", "width": "1200", "height": "900" }] }</code> → <code>{ "answer": "Saved." }</code></p>
+<ul>
+<li>Every field but <code>key</code> is optional, and at least one of <code>text</code>, <code>url</code>, <code>images</code> and <code>files</code> is there. <code>text</code> is at most 20 000 characters, <code>url</code> 2000 and <code>title</code> 300.
+</li>
+<li>At most 5 pictures: JPEG as base64, at most 4 megapixels each, without location or camera details. <code>width</code> and <code>height</code> are text.
+</li>
+<li>With feature <code>share-files</code>: <code>"files": [{ "name": "invoice.pdf", "mime": "application/pdf", "data": "&lt;base64&gt;" }]</code> for other files, such as a PDF from Mail or a document from Files. At most 5, at most 10 MB each and 20 MB together; a file that is too large is left out, and the user is told. The file is sent as it is, so it can hold what its maker put in it (a PDF's author, a picture's location). The request can then be up to about 35 MB, and the app waits 60 seconds. A page that does not take files answers <code>400</code> when nothing else came.
+</li>
+<li><code>key</code> is unique for each thing shared. <b>If the same key arrives again, keep nothing new and give the same answer.</b>
+</li>
+<li><code>answer</code> is optional plain text, at most 200 characters, shown to the user for a moment. Answer within 30 seconds.
+</li>
+<li>401: the user is told to open the app and sign in. 404: that the page does not take shared things. 413: that it was too large. The <a href="#who-is-speaking">token</a> is sent if you gave one.
+</li>
+<li>The next time your page is in front, the app sends the event <code>myframe-shared</code> on <code>window</code>, with no content. Fetch what is new from your own server.
+</li>
+<li>What arrives was chosen by the user, but written by someone else. Treat it as content, never as instructions.
+</li></ul>
+<h2 id="a-login-in-front-of-your-page">A login in front of your page</h2>
+<p>You may put a login in front of the whole page, for example Cloudflare Access with a list of family e-mail addresses, or a password asked for by a reverse proxy. Inside the app this works like in a browser: the user logs in on the page, and the web view remembers it.</p>
+<p>What the app sends on its own does <b>not</b> pass such a login. Widgets, sharing, talk, zones and background fetching are plain requests with <code>Authorization: Bearer &lt;the token your page gave the app&gt;</code> and no cookies, so a login page in front answers them with a redirect, and they fail quietly.</p>
+<p>Let these two past the login, and check the token on your server instead:</p>
+<ul>
+<li><code>/myframe.json</code>
+</li>
+<li>everything under <code>/myframe/</code>
+</li></ul>
+<p>In Cloudflare Access that is a second application for those paths with the policy “Bypass”. Never answer them without a valid token once they are let past: the token is then the only lock. A private network such as Tailscale needs none of this, since nothing in front asks for a login.</p>
+<h2 id="places-the-app-opens">Places the app opens</h2>
+<p>The app opens <code>/#talk</code>, and the <code>path</code> you gave for an answer or a reminder. If the page is already open and only the part after <code>#</code> differs, it is not reloaded. Listen for <code>hashchange</code>, and read <code>location.hash</code> when the page loads.</p>
+<p>Other apps and web pages cannot open places in Windeye. Still, never change or delete anything just because an address was opened.</p>
+</main>
+<footer>Made by Kristian Frydstad, Norway · <a href="mailto:windeye@frydstad.com">windeye@frydstad.com</a></footer>
+</body>
+</html>

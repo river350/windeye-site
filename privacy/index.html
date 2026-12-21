@@ -11,55 +11,87 @@
 </head>
 <body>
 <header><a class="merke" href="../"><img src="../icon.svg" alt="" width="28" height="28">Windeye</a>
-<nav><a href="../privacy/">Privacy</a><a href="../support/">Support</a></nav></header>
+<nav><a href="../privacy/">Privacy</a><a href="../support/">Support</a><a href="../contract/">Make a page</a></nav></header>
 <main>
 <h1>Where your data goes</h1>
-<p>Windeye is a frame around a web page you choose. This is the whole truth about what it sends, written for the person using the app.</p>
-<h2>The short version</h2>
+<p>Windeye opens a web page you choose, and lets it use your iPhone or iPad, with your permission for each thing. Here is what that means for your data.</p>
+<h2 id="in-short">In short</h2>
 <ul>
-<li>The app has <b>one</b> address: the one you typed in. Everything it sends goes there, and nowhere else.</li>
-<li>We who make the app run no server. There are no statistics, no ads, no accounts and no push service. We never see anything.</li>
-<li><b>Whoever runs the page sees what you put into it.</b> The app can promise where your data goes, not what the server at the other end does with it. Use a page you run yourself, or one you trust.</li>
-</ul>
-<h2>The example</h2>
-<p>The address screen offers “Try an example”. That page is part of the app and is shown from the phone to itself: an everyday app with made-up tasks and events. What you add there, the pictures and scanned documents you put on a task, the events from the iPhone calendars you choose to show, the widgets it fills and the reminders it plans are kept on the phone. Nothing in it leaves the phone, and nobody else on your network can open it.</p>
-<h2>See it yourself</h2>
-<p>Hold a finger on the app icon → <b>Sent from the app</b>. The list shows every time the app talked to the server on its own (widgets, sharing, talk, reminders, calendars, zones): when, what kind, how much and whether it was received. It never stores the content. The 200 latest lines are kept on the phone, and you can clear them.</p>
-<p>What you do on the page itself is not in the list. The page talks to its own server the way any web page does.</p>
-<h2>What leaves the phone, and when</h2>
-<div class="tabell"><table><thead><tr><th>What</th><th>When</th><th>Where</th></tr></thead><tbody><tr><td>The page and what you do on it</td><td>While the app is open</td><td>Your address</td></tr><tr><td>What you say or type with “Snakk” and “Spør siden”</td><td>When you use them</td><td>Your address</td></tr><tr><td>Things you share from other apps</td><td>When you tap Send in the share sheet</td><td>Your address</td></tr><tr><td>Events from the calendars you ticked</td><td>When the app is opened, left or woken by iOS, if the page turned it on</td><td>Your address</td></tr><tr><td>“Arrived” or “left” and the name of a zone</td><td>When the phone crosses the edge of a zone the page set. The server may answer with a notification, which the app shows if the page may notify</td><td>Your address</td></tr><tr><td>What a Bluetooth device you picked says</td><td>Only while the page is open and connected</td><td>The page, and from there your address</td></tr><tr><td>A tick or a button press in a widget</td><td>When you tap it</td><td>Your address</td></tr><tr><td>Requests for widget content, reminders and the calendar list</td><td>In the background, when iOS allows</td><td>Your address</td></tr></tbody></table></div>
-<p>Never sent: your position (zones send only the name of the zone), your contacts (only the one you pick, to the page), your photos (the app can add pictures, never read them), sound from the microphone when Apple's dictation is used (it runs on the phone).</p>
+<li><b>Your data goes to your page, not to us.</b> What the app sends by itself goes only to the address you typed in.
+</li>
+<li><b>We have nothing to collect it with.</b> No server, no accounts, no ads, no statistics. We only hear from you if you write to us.
+</li>
+<li><b>Purchases go through Apple.</b> Apple tells us nothing about who you are.
+</li>
+<li><b>Whoever runs the page sees what you put into it.</b> Use a page you run yourself, or one you trust.
+</li>
+<li><b>You can check.</b> Hold a finger on the app icon → “Sent from the app” to see each time the app contacted your page by itself.
+</li></ul>
+<p>To remove everything, delete the app. Two small exceptions are in the details below.</p>
+<details>
+<summary>Show the details</summary>
+<h2 id="the-example">The example</h2>
+<p>The address screen offers “Try an example”. That page is built into the app and runs on the device itself: an everyday app with made-up tasks and events. Everything you do there stays on the device: the tasks, the pictures and scanned documents you put on them, the events from the calendars you choose to show, its widgets and reminders, and what you say with “Talk”, flip in Control Center or share to it. Nobody else on your network can open it. One exception you choose yourself: if you turn on “Tasks in the Calendar app”, that calendar is made in your iCloud when you use iCloud (see below).</p>
+<h2 id="see-it-yourself">See it yourself</h2>
+<p>Hold a finger on the app icon → <b>Sent from the app</b>. The list shows each time the app contacted your page by itself (widgets, sharing, “Talk”, reminders, calendars, zones): when, what kind, how much and whether it was received. A second part, “While the app was open”, shows what your page got through the app (for example a contact you picked, a scanned document, events from calendars you chose, and from iOS 27 your location: what kind and how many) and when the app sent you on to a web page or another app (only the name of the site, or “Email”, “Phone” and so on, never the full address, the recipient or the number). What your page itself fetches from and sends to its server is not listed; it does that the way any website does. It never stores the content. The 200 latest lines are kept on the device, and you can clear them.</p>
+<h2 id="what-leaves-the-device-and-when">What leaves the device, and when</h2>
+<div class="tabell"><table><thead><tr><th>What</th><th>When</th><th>Where</th></tr></thead><tbody><tr><td>The page and what you do on it</td><td>While the app is open</td><td>Your address</td></tr><tr><td>What you say or type with “Talk” and “Ask the Page” (“Snakk” and “Spør siden” on a device set to Norwegian)</td><td>When you use them</td><td>Your address</td></tr><tr><td>Your position</td><td>When the page asks and you allow it, while the app is open</td><td>The page, and from there your address</td></tr><tr><td>A recording of what you said, instead of the text</td><td>Only when the page asked for speech to text and the device could not write down the words; only that page, only that time</td><td>The page, and from there your address</td></tr><tr><td>A calendar of the page’s tasks, if the page offers one and you turn it on (in the example: “Tasks in the Calendar app”)</td><td>When the page updates it</td><td>Your own iCloud, when you use iCloud, so it also shows on your other devices; otherwise it stays on the device</td></tr><tr><td>That you tapped a button in a reminder, such as “Done” (which button, and which reminder)</td><td>When you tap it</td><td>Your address</td></tr><tr><td>Things you share from other apps: text, links, pictures (without location) and files (as they are)</td><td>When you tap Send in the share sheet</td><td>Your address</td></tr><tr><td>Events from the calendars you ticked</td><td>When the app is opened, left or woken by iOS, if the page turned it on</td><td>Your address</td></tr><tr><td>“Arrived” or “left” and the name of a zone</td><td>When the device crosses the edge of a zone the page set. The server may answer with a notification, which the app shows if the page may notify</td><td>Your address</td></tr><tr><td>What a Bluetooth device you picked says</td><td>Only while the page is open and connected to it, or listening for what it broadcasts</td><td>The page, and from there your address</td></tr><tr><td>A tick or a button press in a widget</td><td>When you tap it</td><td>Your address</td></tr><tr><td>That you ran an action or flipped a switch (from Control Center, a widget, Siri or Shortcuts), with any text you gave it</td><td>When you use it</td><td>Your address</td></tr><tr><td>A request for how a switch stands (on or off)</td><td>When Control Center shows the switch</td><td>Your address</td></tr><tr><td>A request for what the page offers (its widgets, actions and switches)</td><td>When you choose a widget, an action or a switch, and now and then in the background</td><td>Your address</td></tr><tr><td>Requests for widget content, reminders and the calendar list</td><td>In the background, when iOS allows. Reminders also right after you run an action or flip a switch from Control Center, a widget or Shortcuts</td><td>Your address</td></tr><tr><td>A request for the prices</td><td>When the purchase screen is shown</td><td>Apple's App Store, not us</td></tr><tr><td>Starting the trial, buying, or restoring purchases</td><td>When you tap it</td><td>Apple's App Store, not us</td></tr></tbody></table></div>
+<p>Never sent by the app by itself: your position (zones send only the name of the zone; the page gets your position only as in the table above), your contacts (only the ones you pick, to the page), your photo library (only pictures you pick, scan, take or share go to the page; the app can add pictures to Photos, never read them). Sound from the microphone stays on the device when dictation works (it runs on the device); the page gets the recording only as in the table above.</p>
+<p>The page itself may load things from other places, as any web page can; that is up to whoever made it.</p>
 <p>Two things come from Apple, not from us: the language model for dictation is downloaded from Apple if it is missing, and iOS itself decides when the app is woken.</p>
-<h2>If something does not work</h2>
+<h2 id="if-something-does-not-work">If something does not work</h2>
 <p>We have no statistics and no crash reporting of our own, so we only learn about a problem in one of these two ways:</p>
 <ul>
-<li><b>Crash reports through Apple.</b> If you have turned on Settings → Privacy &amp; Security → Analytics &amp; Improvements → Share With App Developers, Apple sends us a report when the app crashes: where in the app it happened, the iPhone model and the iOS version. Apple collects it, not the app, and it holds nothing about your page or what you have put there. In a test version from TestFlight, Apple shares crash reports with us as part of the test, together with feedback you choose to send from TestFlight.</li>
-<li><b>A report you send yourself.</b> In “Sent from the app” there is “Send a problem report”. It opens an e-mail to us in your own e-mail app, and nothing is sent until you tap Send. It contains the app version, the iPhone model and iOS version, your language, what kind of connection your page has (for example “https” or “Tailscale”), which permissions are on, and the list from “Sent from the app”: times, kinds of request, sizes and answers. It does not contain the address of your page, and never any content. Tap “See what the report contains” to read it first, and remove whatever you like before sending. We then also see your e-mail address, as with any e-mail.</li>
-</ul>
-<h2>What stays on the phone</h2>
+<li><b>Crash reports through Apple.</b> If you have turned on Settings → Privacy &amp; Security → Analytics &amp; Improvements → Share With App Developers, Apple sends us a report when the app crashes: where in the app it happened, the device model and the iOS version. Apple collects it, not the app, and it holds nothing about your page or what you have put there. In a test version from TestFlight, Apple shares crash reports with us as part of the test, together with feedback you choose to send from TestFlight.
+</li>
+<li><b>A report you send yourself.</b> In “Sent from the app” there is “Send a problem report”. It opens an email to us in your own email app, and nothing is sent until you tap Send. It contains the app version, the device model and iOS version, your language, what kind of connection your page has (for example “https” or “Tailscale”), which permissions are on, and the list from “Sent from the app”: times, kinds of request, sizes and answers. It does not contain the address of your page, and never any content. Tap “See what the report contains” to read it first, and remove whatever you like before sending. We then also see your email address, as with any email.
+</li></ul>
+<h2 id="what-stays-on-the-device">What stays on the device</h2>
 <ul>
-<li>The address, which permissions each page has been given, the lock setting.</li>
-<li>The token your page gave the app, in the keychain. It is only ever sent to the address it came from, and not passed on if the server redirects somewhere else.</li>
-<li>A copy of the latest widget content, planned reminders, the list of zones, and the “Sent from the app” list.</li>
-<li>Widget content a page has handed to the app directly, and what you have ticked off in such a widget until the page has fetched it. A page can do this instead of letting the app ask its server, and then nothing is sent for those widgets.</li>
-</ul>
-<p>“Reset permissions” in Settings → Apps → the app removes all of it except the address.</p>
-<h2>Make the road to your page safe</h2>
-<p>The app is only as private as the connection to your server.</p>
+<li>The address, which permissions each page has been given, the lock setting.
+</li>
+<li>Whether you are in the trial, have a subscription or have bought the app. Apple keeps the receipt on the device; the app keeps a copy of the answer, so it works without a connection.
+</li>
+<li>The token your page gave the app, in the keychain. It is only ever sent to the address it came from, and not passed on if the server redirects somewhere else.
+</li>
+<li>A copy of the latest widget content, planned reminders, the list of zones, and the “Sent from the app” list.
+</li>
+<li>Widget content a page has handed to the app directly, and what you have ticked off in such a widget until the page has fetched it. A page can do this instead of letting the app ask its server, and then nothing is sent for those widgets.
+</li>
+<li>The same for “Talk”, actions, switches and sharing, when a page offers them without a server: the text of what you said, the title, text and link you shared, and what you flipped or ran, until the page has fetched it (at most the 50 latest). Then nothing is sent for those either.
+</li></ul>
+<p>“Reset permissions” in Settings → Apps → Windeye removes what pages have been allowed and have given the app: permissions, tokens, planned reminders, zones, Bluetooth devices, the calendar the app keeps for a page, and what a page handed to widgets and to “Talk”, actions and sharing. The address, the lock setting and the “Sent from the app” list stay; clear the list there.</p>
+<h2 id="how-long-and-how-to-remove-it">How long, and how to remove it</h2>
 <ul>
-<li><b>Best: a private network such as <a href="https://tailscale.com">Tailscale</a>.</b> Your server is not on the internet at all; only your own devices can reach it, and the traffic is encrypted. The address ends in <code>.ts.net</code>, and the app says so in “Sent from the app”.</li>
-<li><b>Good: <a href="https://developers.cloudflare.com/cloudflare-one/connections/connect-networks/">Cloudflare Tunnel</a> with Cloudflare Access in front.</b> No open port at home, and a login before anyone reaches the page. Know that Cloudflare decrypts the traffic on its way through, so you trust them with the content.</li>
-<li><b>For a family: one login in front of the page.</b> With Cloudflare Access you list the e-mail addresses of the people who may come in; each gets a one-time code by e-mail, and no one needs a new password or an extra app. Good when several people share a page and not all of them want Tailscale on their phone. What the app sends on its own (widgets, sharing, talk) cannot type a code, so those addresses must be let past the login; the page's own key still guards them. How: see the contract, “A login in front of your page”.</li>
-<li><b>Avoid: opening a port in your router.</b> Then the page is reachable by everyone, and its own login is the only lock.</li>
-<li>Use <code>https</code>. The app warns when an address is not encrypted and not on a private network.</li>
-</ul>
-<h2>Permissions</h2>
+<li>Everything above stays on the device until you remove it, a page replaces it, or the limit is reached: the 200 latest lines in “Sent from the app”, the 100 latest widget ticks and the 50 latest things said, flipped or shared without a server.
+</li>
+<li><b>Deleting the app removes all of it from the device,</b> with two exceptions iOS decides: a calendar the app made for a page (in the example: “Tasks in the Calendar app”) stays in Calendar (and iCloud) until you delete it there, or turn the setting off before you delete the app; and the token a page gave the app may stay in the device’s keychain until the device is erased, where no other app can read it. The app keeps nothing anywhere else.
+</li>
+<li>A problem report you send is an ordinary email. We keep it only as long as we need it to fix the problem, and you can ask us to delete it at any time.
+</li></ul>
+<h2 id="make-the-road-to-your-page-safe">Make the road to your page safe</h2>
+<p>The app is only as private as the connection to the page.</p>
+<ul>
+<li><b>Best: a private network such as <a href="https://tailscale.com">Tailscale</a>.</b> The page’s server is not on the internet at all; only your own devices can reach it, and the traffic is encrypted. The address ends in <code>.ts.net</code>, and the app says so in “Sent from the app”.
+</li>
+<li><b>Good: <a href="https://developers.cloudflare.com/cloudflare-one/connections/connect-networks/">Cloudflare Tunnel</a> with Cloudflare Access in front.</b> No open port at home, and a login before anyone reaches the page. Cloudflare decrypts the traffic on its way through, so you trust them with the content.
+</li>
+<li><b>For a family: one login in front of the page.</b> With Cloudflare Access you list the email addresses of the people who may come in; each gets a one-time code by email, and no one needs a new password or an extra app. Good when several people share a page and not all of them want Tailscale on their phone. What the app sends by itself (widgets, sharing, “Talk”) cannot type a code, so those addresses must be let past the login; the page's own key still guards them. How: see <a href="https://windeye.frydstad.com/contract/#a-login-in-front-of-your-page">“A login in front of your page”</a> in the contract.
+</li>
+<li><b>Avoid: opening a port in your router.</b> Then the page is reachable by everyone, and its own login is the only lock.
+</li>
+<li>Use <code>https</code>. The app warns when an address is not encrypted and not on a private network.
+</li></ul>
+<h2 id="permissions">Permissions</h2>
 <p>iOS asks once for the whole app. Windeye remembers the answer per page, so a new page inherits nothing. A page can see which permissions it has, and nothing about other pages. Location “Always” is only used for zones. Whenever the page uses the microphone or the camera, the app itself shows a red mark at the top of the screen; the page cannot hide it.</p>
-<p>The app does not read from Apple's Health app. Steps and movement come from the phone's own counter, and only when the page asks.</p>
-<h2>Who is behind the app</h2>
+<p>The app does not read from Apple's Health app. Steps and motion come from the iPhone’s own counter (an iPad has none), and only when the page asks.</p>
+<h2 id="this-website">This website</h2>
+<p>This website is hosted by GitHub Pages. GitHub may record your IP address when you visit, as described in <a href="https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement">GitHub’s privacy statement</a>. The website has no statistics or cookies of ours. The app never contacts it by itself; only when you tap a link to it.</p>
+</details>
+<h2 id="who-is-behind-the-app">Who is behind the app</h2>
 <p>Windeye is made by Kristian Frydstad in Norway. Questions about this page or the app: <a href="mailto:windeye@frydstad.com">windeye@frydstad.com</a>.</p>
 <p>The app is not made for children and collects nothing about anyone. If what the app sends ever changes, this page changes first, and the date below with it.</p>
-<p>Last changed: 19 December 2026.</p>
+<p>Last changed: 20 December 2026.</p>
 </main>
 <footer>Made by Kristian Frydstad, Norway · <a href="mailto:windeye@frydstad.com">windeye@frydstad.com</a></footer>
 </body>
