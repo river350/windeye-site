@@ -14,7 +14,7 @@ Website: https://windeye.frydstad.com · [Contract for developers](https://winde
 4. Ask for a permission only when the user taps something that needs it, never when the page opens. The app asks the user every time something new is used.
 5. Keep the page on a server the device can reach (home network, Tailscale or Cloudflare Tunnel). The app has no server of its own, and what it sends by itself goes only to that address.
 6. If there is no server, the page can still fill widgets and take “Talk”, actions and sharing on the device itself (`widgets` `put` and `local` in the contract).
-7. To try the calls on a device without writing code: “Try an example” → More → “Everything the app can do”.
+7. To try the calls on a device without writing code: “Try an example” → ⚙︎ (More) → “Everything the app can do”.
 
 ## Who it is for
 
